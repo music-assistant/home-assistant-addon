@@ -1,3 +1,79 @@
+# [2.11.0.dev2026120103] - 01.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026113003](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026113003)_
+
+### 🚀 Features and enhancements
+
+- Show the progress of each track on Google Cast devices in flow mode (by @marcelveldt in #8134)
+- Connect Music Assistant to your AcoustID account (by @OzGav in #8181)
+- Bug fixes for BBC Sounds (by @kieranhogg in #8192)
+- Minor improvements to BBC Sounds (by @kieranhogg in #8193)
+- Add recommended albums and playlists to Apple Music recommendations (by @slukedev in #8270)
+- Offer the lower slimproto sample rates to Squeezelite players below 44.1 kHz (by @shadow38 in #8300)
+- Playback quality: universal group members lossless on Sonos (by @marcelveldt in #8320)
+- Serve a track as a file with its exact length (by @marcelveldt in #8321)
+- Give Spotify tracks their exact length on Cast speakers (by @marcelveldt in #8333)
+- Remember the exact length of a track for the next time it plays (by @marcelveldt in #8337)
+- Playback quality: WiiM players default to lossless, uncompressed (by @marcelveldt in #8340)
+- ARD Sounds: browse the shows by category (by @jordiboehme in #8342)
+- Rename the Sendspin server when the server name changes (by @maximmaxim345 in #8347)
+- Keep a small playlist's share in a mixed queue once its songs were played this week (by @marcelveldt in #8378)
+- Make the Endless Mix more varied and less obscure (by @marcelveldt in #8380)
+
+### 🐛 Bugfixes
+
+- Keep a WiiM seek from jumping ahead by the previous stream's position (by @GoatsAndMonkeys in #7271)
+- Keep the position and playing state steady while an announcement plays (by @acuntex in #8142)
+- Show the episodes of CBC Listen shows that are only available in Canada (by @VerbalP in #8279)
+- Fix a speaker that won't turn off while its sync group changes leader (by @marcelveldt in #8317)
+- Discover Sendspin speakers on every local network (by @maximmaxim345 in #8346)
+- Turn Smart Fades off on systems below its recommended hardware (by @marcelveldt in #8369)
+- Fix Home Assistant sign-in when the External URL is not reachable from the add-on (by @marcelveldt in #8379)
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>27 changes</summary>
+
+- Bump wiim from 0.3.1 to 0.4.1 (by @dependabot[bot] in #8311)
+- Bump tomli from 2.4.1 to 2.5.0 (by @dependabot[bot] in #8312)
+- Bump yoto-api from 4.5.1 to 4.6.0 (by @dependabot[bot] in #8313)
+- Take durations with a fraction of a second from the models (by @marcelveldt in #8316)
+- Move QQ Music to the community catalog (by @marcelveldt in #8318)
+- Keep the milliseconds of a track's length from Spotify, Apple Music and local files (by @marcelveldt in #8319)
+- Keep a universal group together when a speaker briefly stops playing (by @marcelveldt in #8323)
+- Add tests for the radio artwork lookup (by @OzGav in #8325)
+- Add tests for the Spotify audio capture server (by @OzGav in #8326)
+- Add tests for remote access (by @OzGav in #8327)
+- Add tests for the audio helpers (by @OzGav in #8328)
+- Add tests for the Sendspin proxy (by @OzGav in #8329)
+- Tidy up method order in the music service providers (by @OzGav in #8331)
+- Add tests for the Samsung WAM speaker state and commands (by @OzGav in #8334)
+- Let go of a live source when another app takes over a Sonos speaker (by @marcelveldt in #8336)
+- Keep a universal group playing when one of its speakers stops (by @marcelveldt in #8338)
+- Stop the Home Assistant provider tests from timing out in CI now and then (by @marcelveldt in #8339)
+- Fix flaky Sonos hand-over test that depended on wall-clock time (by @MarvinSchenkel in #8341)
+- Trim the audio helper and Sendspin proxy tests (by @MarvinSchenkel in #8345)
+- A universal group follows its speakers right away (by @marcelveldt in #8368)
+- Keep the end of a track after seeking in an MP3 stream (by @marcelveldt in #8373)
+- Stop two queue transfer tests from failing on a slow CI runner now and then (by @marcelveldt in #8374)
+- Let a universal group go of a Sonos speaker that another app took over (by @marcelveldt in #8375)
+- Use cached recommendations when refilling an Endless Mix (by @marcelveldt in #8376)
+- Keep the end of a Spotify track with its own track on gapless albums (by @marcelveldt in #8381)
+- Play announcements to several speakers of one group at the same time (by @marcelveldt in #8384)
+- Wake the PR bot when someone writes to it (by @chrisuthe in #8387)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@GoatsAndMonkeys, @MarvinSchenkel, @OzGav, @VerbalP, @acuntex, @chrisuthe, @jordiboehme, @kieranhogg, @marcelveldt, @maximmaxim345, @shadow38, @slukedev
+
+
 # [2.11.0.dev2026113003] - 30.11.2026
 
 ## 📦 Nightly Release
@@ -63,44 +139,3 @@ _Changes since [2.11.0.dev2026112821](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @OzGav, @marcelveldt
-
-
-# [2.11.0.dev2026112821] - 28.11.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026112803](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026112803)_
-
-### 🚀 Features and enhancements
-
-- Group RSS podcasts under one Browse folder (by @balloob in #8254)
-- Playback quality: send live sources to Sonos as MP3 instead of AAC (by @marcelveldt in #8277)
-- Playback quality: keep radio playing on Sonos when the speaker ends a long lossless stream (by @marcelveldt in #8280)
-
-### 🎨 Frontend Changes
-
-- Playback quality: a shorter format line in the audio chain (by @marcelveldt in [#3371](https://github.com/music-assistant/frontend/pull/3371))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>10 changes</summary>
-
-- Fix flaky play request deadline test (by @MarvinSchenkel in #8232)
-- Play a track to its end when it is longer than its listed duration (by @marcelveldt in #8266)
-- Players README: the full contract for player providers (by @marcelveldt in #8268)
-- Keep a Sonos sync group in step when speakers are added or removed in the Sonos app (by @marcelveldt in #8269)
-- Keep the position right after a Sonos leader change at the end of a track (by @marcelveldt in #8271)
-- Keep a Sonos group playing when its leading speaker changes near the end of a track (by @marcelveldt in #8272)
-- Send 16 bit audio to players for 16 bit and compressed sources (by @marcelveldt in #8275)
-- Let players buffer further ahead for steadier playback (by @marcelveldt in #8276)
-- Build FFmpeg without the non-free AAC library (by @marcelveldt in #8278)
-- Keep crossfading on Sonos past the first ten tracks of a queue (by @marcelveldt in #8289)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @balloob, @marcelveldt
