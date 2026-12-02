@@ -1,3 +1,30 @@
+# [2.10.15] - 02.12.2026
+
+## ⚠️ Important Notes
+
+This is the last patch release of 2.10! Version 2.11 lands on December 16th, and we're throwing a release party at 21:00 CET. Keep an eye on the socials to join.
+
+---
+
+## 📦 Stable Release
+
+_Changes since [2.10.14](https://github.com/music-assistant/server/releases/tag/2.10.14)_
+
+### 🐛 Bugfixes
+
+- Keep a WiiM seek from jumping ahead by the previous stream's position (by @GoatsAndMonkeys in #7271)
+- Give each self-titled album its own folder in Local files (by @OzGav in #8294)
+- Fix WebDAV setup failing for a share served at the server root (by @OzGav in #8295)
+- Turn Smart Fades off on systems below its recommended hardware (by @marcelveldt in #8369)
+- Back off when refreshing the SoundCloud access token fails (by @MarvinSchenkel in #8434)
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@GoatsAndMonkeys, @MarvinSchenkel, @OzGav, @marcelveldt
+
+
 # [2.10.14] - 27.11.2026
 
 ## 📦 Stable Release
@@ -110,43 +137,3 @@ _Changes since [2.10.12](https://github.com/music-assistant/server/releases/tag/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @apophisnow, @benjamin-m-holden, @chrisuthe, @devon3000, @fmunkes, @marcelveldt, @meiser79, @willowkap
-
-
-# [2.10.12] - 14.11.2026
-
-## 📦 Stable Release
-
-**Why this extra release?** Music Assistant was sending more requests to music services than needed, which made playback slow or unreliable, with Spotify in particular. This release brings those requests back down. It also fixes several AirPlay problems: pairing on OS 27.2 and silent HomePod mini 2 and Shairport Sync speakers. Updating is recommended for everyone who uses Spotify or AirPlay.
-
-_Changes since [2.10.11](https://github.com/music-assistant/server/releases/tag/2.10.11)_
-
-### 🐛 Bugfixes
-
-- Reject control characters in concat file lists (by @chrisuthe in #7412)
-- Strip control characters from AirPlay now-playing metadata (by @chrisuthe in #7413)
-- Fix AirPlay group members drifting apart after a corrected cold start (by @cTopher in #7503)
-- Bound ffprobe/ffmpeg tag probes with a timeout (by @OzGav in #7584)
-- Keep playback within the request limits of music services (by @marcelveldt in #7599)
-- Give up on a play request that takes longer than a minute (by @marcelveldt in #7601)
-- Stop artists from fetching their whole catalogue when played or opened (by @marcelveldt in #7602)
-- Fix silent HomePod mini 2 and failing AirPlay group starts (airplay-cli v0.5.10) (by @musicassistant-bot[bot] in #7615)
-- Fix AirPlay pairing with Apple TV and HomeView on OS 27.2 (by @marcelveldt in #7632)
-- Fix AirPlay pairing on OS 27.2 and show HomePod controls in the Home app (airplay-cli v0.5.11) (by @musicassistant-bot[bot] in #7633)
-- Fix silent AirPlay 2 playback on Shairport Sync receivers (by @marcelveldt in #7662)
-- Fix silent Shairport Sync speakers after the first AirPlay 2 stream (airplay-cli v0.5.12) (by @musicassistant-bot[bot] in #7668)
-
-### 🎨 Frontend Changes
-
-- Show an artist's top tracks on the party guest page when the service lists no artist tracks (by @marcelveldt in [#3168](https://github.com/music-assistant/frontend/pull/3168))
-
-### 🧰 Maintenance and dependency bumps
-
-- Stop playback from requesting music services that asked us to wait (by @marcelveldt in #7600)
-- Stop a whole library folder from being played in one go (by @marcelveldt in #7604)
-- Fix music files failing to import while the server is busy (by @marcelveldt in #7660)
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@OzGav, @cTopher, @chrisuthe, @marcelveldt
