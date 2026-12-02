@@ -1,3 +1,80 @@
+# [2.11.0.dev2026120203] - 02.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026120103](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120103)_
+
+### ⚠ Breaking Changes
+
+- Bump `aiosendspin` to 12.0.0 and remove legacy device management (by @maximmaxim345 in #8397)
+
+### 🚀 Features and enhancements
+
+- Add Spotify recently played albums and playlists row (by @bdunn44 in #8308)
+- Show the song and program that play on ARD Sounds radio stations (by @jordiboehme in #8335)
+- Give Emby albums and artists their MusicBrainz ids (by @EspenOst in #8377)
+- Preserve album disc subtitles from local file tags (by @tgorochowik in #8382)
+- Take elapsed times with a fraction of a second from the models (by @MarvinSchenkel in #8399)
+- Log when an artist found through a streaming link has another name on MusicBrainz (by @OzGav in #8400)
+- Keep the fraction of a second in the playback position of queues and live sources (by @MarvinSchenkel in #8401)
+- Add on-demand playback and catalogue search to Pandora (by @chrisuthe in #8406)
+- Disable Pandora's high quality option for accounts without it (by @chrisuthe in #8407)
+- Add a troubleshooter for playback problems to a player's settings (by @marcelveldt in #8410)
+
+### 🐛 Bugfixes
+
+- Keep Spotify Connect playback positions to the millisecond (by @ivbeck in #7541)
+- Give each self-titled album its own folder in Local files (by @OzGav in #8294)
+- Fix AirPlay speakers stuck on "password required" after a busy pairing attempt (by @MarvinSchenkel in #8371)
+- Show the announcement volume setting a speaker really uses (by @marcelveldt in #8386)
+- Fix the Sendspin position of sped up audiobooks and podcasts (by @maximmaxim345 in #8390)
+- Keep a Sonos track playing when the speaker reports a hiccup it recovers from (by @marcelveldt in #8391)
+- Clear a leftover AirPlay password when reconfiguring a player (by @MarvinSchenkel in #8396)
+- Name a Sendspin group after the group player that holds it (by @chrisuthe in #8402)
+- Keep the milliseconds of a Spotify Connect track's length (by @MarvinSchenkel in #8403)
+- Keep queued tracks on an Endless Mix, and play a "Play next" album as a whole (by @marcelveldt in #8404)
+- Retry connection if Jellyfin is initially unavailable (by @dmitryikh in #8408)
+- Take the Pandora stream over when a station is looked up by id (by @chrisuthe in #8409)
+
+### 🎨 Frontend Changes
+
+- Add a troubleshooter for playback problems to a player's settings (by @marcelveldt in [#3389](https://github.com/music-assistant/frontend/pull/3389))
+- Show "Add to the mix" when the queue plays a mix (by @marcelveldt in [#3388](https://github.com/music-assistant/frontend/pull/3388))
+- Display disc subtitles in album track headings (by @tgorochowik in [#3375](https://github.com/music-assistant/frontend/pull/3375))
+- Bump marked from 18.2.1 to 18.3.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3377](https://github.com/music-assistant/frontend/pull/3377))
+- Bump dompurify from 3.4.17 to 3.5.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3381](https://github.com/music-assistant/frontend/pull/3381))
+- Bump @vue/test-utils from 2.5.1 to 2.6.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3382](https://github.com/music-assistant/frontend/pull/3382))
+- Bump vite from 8.3.8 to 8.4.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3384](https://github.com/music-assistant/frontend/pull/3384))
+- Bump typescript-eslint from 8.73.0 to 8.74.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3379](https://github.com/music-assistant/frontend/pull/3379))
+- Bump eslint from 10.15.0 to 10.16.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3383](https://github.com/music-assistant/frontend/pull/3383))
+- Bump @tanstack/vue-form from 1.33.5 to 1.33.6 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3378](https://github.com/music-assistant/frontend/pull/3378))
+- Bump vue-i18n from 11.4.23 to 11.4.24 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3386](https://github.com/music-assistant/frontend/pull/3386))
+- Bump lint-staged from 17.6.1 to 17.6.2 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3385](https://github.com/music-assistant/frontend/pull/3385))
+- Make the header of a player's settings page compact on a phone (by @marcelveldt in [#3387](https://github.com/music-assistant/frontend/pull/3387))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>8 changes</summary>
+
+- Stop using a podcast's website as its address (by @OzGav in #8274)
+- Keep a library podcast's episode count up to date (by @OzGav in #8305)
+- Tidy up method order in the player providers (by @OzGav in #8330)
+- Tidy up method order in the remaining providers (by @OzGav in #8332)
+- Update airplay-cli to v0.5.20 (by @musicassistant-bot[bot] in #8383)
+- Keep paused AirPlay speakers connected for the full pause timeout (by @marcelveldt in #8385)
+- Point developers to the end-to-end test lab (by @MarvinSchenkel in #8392)
+- Split Pandora parsers into their own module (by @chrisuthe in #8405)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@EspenOst, @MarvinSchenkel, @OzGav, @bdunn44, @chrisuthe, @dmitryikh, @ivbeck, @jordiboehme, @marcelveldt, @maximmaxim345, @tanstack, @tgorochowik, @vue
+
+
 # [2.11.0.dev2026120103] - 01.12.2026
 
 ## 📦 Nightly Release
@@ -106,36 +183,3 @@ _Changes since [2.11.0.dev2026112903](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @jDmacD, @marcelveldt
-
-
-# [2.11.0.dev2026112903] - 29.11.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026112821](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026112821)_
-
-### 🚀 Features and enhancements
-
-- Play from another account when your Spotify account is playing on another device (by @marcelveldt in #8287)
-
-### 🐛 Bugfixes
-
-- Fix WebDAV setup failing for a share served at the server root (by @OzGav in #8295)
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>4 changes</summary>
-
-- Bring the cache README and the throttler docstrings in line with the code (by @marcelveldt in #8283)
-- Remove a Sonos lint exception and an unused player helper (by @marcelveldt in #8291)
-- Stop Sonos logging a warning for every MP3 track that plays fine (by @marcelveldt in #8292)
-- Keep the queue moving past a short first track in flow mode (by @marcelveldt in #8293)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@OzGav, @marcelveldt
