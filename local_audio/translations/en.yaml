@@ -52,6 +52,12 @@ configuration:
       How much audio the player keeps queued up, in milliseconds, between 10 and
       2000. Leave it empty unless the sound breaks up — raising it rides out a
       busy system, at the cost of a longer wait when a track starts or you seek.
+  port:
+    name: Port
+    description: >-
+      The port the player listens on, between 1024 and 65535, and 8928 when left
+      empty. Change it only if something else on this machine already uses 8928.
+      The server connects back to the player on this port.
   allow_unpaired:
     name: Let unpaired servers play
     description: >-

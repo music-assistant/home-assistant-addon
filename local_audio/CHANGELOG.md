@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.3
+
+- Under Compose, `SENDSPIN_USER_ID` and `SENDSPIN_USER_GROUP` run the player as
+  a regular user, which then owns the control socket. Unset, it runs as root as
+  before. The Home Assistant app is unchanged.
+
+## 0.3.2
+
+- The player's control socket now lives in its own directory,
+  `/run/sendspin-cli/socket/control.sock` (configurable via
+  `SENDSPIN_SOCKET_DIR` under Compose), separate from the rendered
+  `sendspin-cli.conf` in `/run/sendspin-cli`. Any manual `sendspin-cli`
+  commands passing `--control-socket` need the new path (#61, thanks
+  @florian-asche). A Compose setup that shares the socket with another
+  container, or checks health over it, has to move with it: mount the volume on
+  `/run/sendspin-cli/socket` rather than `/run/sendspin-cli`, and name the new
+  path wherever the old one was written.
+- The Home Assistant app maps its `app_config` folder over
+  `/run/sendspin-cli/socket`, allowing companion apps (such as voice
+  assistants) to reach `control.sock` without exposing the rendered player
+  configuration. The socket is the player's whole control channel, so an app
+  that can reach it can also read the pairing token and pair the player.
+
+## 0.3.1
+
+- A new **Port** setting (and `SENDSPIN_PORT` under Compose) chooses the port
+  the player listens on, between 1024 and 65535, defaulting to 8928 when left
+  empty. Change it if something else on the same host already uses 8928 (#61,
+  thanks @florian-asche).
+
 ## 0.3.0
 
 Built on `sendspin-cli` v1.0.1, and through it `sendspin-cpp` v0.10.0.
