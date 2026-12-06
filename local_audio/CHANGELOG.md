@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.4
+
+- Music Assistant now offers pairing for this player and lists it as a regular
+  player: visible, kept when it disconnects and available to Home Assistant. The
+  player names its manufacturer **Open Home Foundation** instead of **Music
+  Assistant**, a name the server keeps for its own web and app players (#72).
+
 ## 0.3.3
 
 - Under Compose, `SENDSPIN_USER_ID` and `SENDSPIN_USER_GROUP` run the player as
