@@ -1,3 +1,94 @@
+# [2.11.0.dev2026120603] - 06.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026120517](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120517)_
+
+### 🚀 Features and enhancements
+
+- Alexa: send the player id and track timing to the skill (by @arno0392 in #8252)
+- Squeezelite: offer the mute to Music Assistant again and keep it (by @lawrence-jeff in #8528)
+- Make what clicking an item does a personal setting (by @marcelveldt in #8635)
+
+### 🐛 Bugfixes
+
+- Use the saved streaming mode of an AirPlay speaker whose AirPlay 2 record arrives late (by @Kyzcreig in #8284)
+- Fix center and rear channels of Sendspin line-ins with 3 or 4 channels (by @maximmaxim345 in #8547)
+- Clear stale Chromecast playback after reconnect (by @StartupBros in #8590)
+- Rank Spotify tracks as lossless when Spotify plays them lossless (by @marcelveldt in #8595)
+- Crossfade the first songs from Spotify and YouTube Music on Sendspin players (by @marcelveldt in #8596)
+- Reach an artist's older releases on Deezer by scrolling past the newest 100 (by @marcelveldt in #8634)
+- Show dashboards again on Samsung TVs with Google Cast (by @marcelveldt in #8651)
+- Keep Yandex Stations connected when they report an empty player state (by @marcelveldt in #8663)
+
+### 🎨 Frontend Changes
+
+- Choose in your profile what clicking an item does (by @marcelveldt in [#3566](https://github.com/music-assistant/frontend/pull/3566))
+- Use the right heading level on the Music Quiz status cards (by @stvncode in [#3573](https://github.com/music-assistant/frontend/pull/3573))
+- Show the same Music Quiz round result on every screen, even when a player leaves (by @stvncode in [#3571](https://github.com/music-assistant/frontend/pull/3571))
+- Run the Music Quiz from one compact control strip on the host page (by @stvncode in [#3563](https://github.com/music-assistant/frontend/pull/3563))
+- Show the fastest answer, who's ready and end-of-game awards on the Music Quiz host screens (by @stvncode in [#3562](https://github.com/music-assistant/frontend/pull/3562))
+- Show players their own stats at the end of a Music Quiz (by @stvncode in [#3545](https://github.com/music-assistant/frontend/pull/3545))
+- Skip the Music Quiz confetti when nobody scored (by @stvncode in [#3574](https://github.com/music-assistant/frontend/pull/3574))
+- Fit the Music Quiz TV finale on a 720p screen (by @stvncode in [#3570](https://github.com/music-assistant/frontend/pull/3570))
+- Fix three accessibility gaps on the Music Quiz player screen (by @stvncode in [#3569](https://github.com/music-assistant/frontend/pull/3569))
+- Show tied Music Quiz winners on the podium and hide it when nobody scored (by @stvncode in [#3567](https://github.com/music-assistant/frontend/pull/3567))
+- Show a music service's releases newest first in the artist's see-all view (by @marcelveldt in [#3564](https://github.com/music-assistant/frontend/pull/3564))
+- Let DSP filters be edited while DSP is off (by @marcelveldt in [#3556](https://github.com/music-assistant/frontend/pull/3556))
+- Hide the playback and DSP settings for screens, lights and audio inputs (by @marcelveldt in [#3578](https://github.com/music-assistant/frontend/pull/3578))
+- Hide the play button on live sources on touch, since a tap already plays them (by @marcelveldt in [#3577](https://github.com/music-assistant/frontend/pull/3577))
+- Fix the group and volume panels opening on top of each other on phones (by @marcelveldt in [#3576](https://github.com/music-assistant/frontend/pull/3576))
+- Make the cards on the settings page consistent (by @marcelveldt in [#3565](https://github.com/music-assistant/frontend/pull/3565))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>34 changes</summary>
+
+- Resolve the playback owner of a player in one place (by @marcelveldt in #8591)
+- TIDAL: Switch getting lyrics to TIDAL's official OpenAPI (by @danielrheinbay in #8594)
+- Keep the numbers that pace a stream together in one place (by @marcelveldt in #8602)
+- Fix crossfades ending up shorter than set on players that get one continuous stream (by @marcelveldt in #8603)
+- Route Apple Music catalog lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8607)
+- Move the choice of which copy of a track plays into its own file (by @marcelveldt in #8614)
+- Give the list of kept streams its own file and names that fit (by @marcelveldt in #8616)
+- Route Spotify catalog lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8618)
+- Play each Spotify track in its own Soloist run (by @marcelveldt in #8622)
+- Move the radio station code into its own file (by @marcelveldt in #8623)
+- One rule for crossfading a single track, for every player (by @marcelveldt in #8624)
+- Share the crossfade size and mode rules between the two queue streams (by @marcelveldt in #8628)
+- Show local files, cloud drives, WebDAV and Plex in the Marketplace filters (by @marcelveldt in #8629)
+- Check a stream request for a queue in one shared step (by @marcelveldt in #8631)
+- Split the volume normalization setup out of the queue item stream (by @marcelveldt in #8632)
+- Make the radio title timing test independent of how fast it runs (by @marcelveldt in #8633)
+- Keep a Music Quiz round's result and fastest answer fixed once it's revealed (by @stvncode in #8636)
+- Only give the Music Quiz closest call award to real close calls (by @stvncode in #8637)
+- Make the streams README easier to read (by @marcelveldt in #8638)
+- Share the test rigs of the stream routes in one helper module (by @marcelveldt in #8639)
+- Don't count the saved power and mute of a squeezelite player as a user setting (by @marcelveldt in #8640)
+- Remove the unused lyrics parameter of the TIDAL track parser (by @marcelveldt in #8641)
+- Add a README for the WiiM provider (by @marcelveldt in #8642)
+- Fix flaky stream tests that depended on real time (by @marcelveldt in #8644)
+- Spotify lookups the proxy answers no longer wait their turn (by @marcelveldt in #8646)
+- Explain the audio buffer and the audio handling in the streams README (by @marcelveldt in #8647)
+- Remove the unused next-track hint for music providers (by @marcelveldt in #8648)
+- Test the stream routes against the real streams controller (by @marcelveldt in #8649)
+- Hide audio settings for screens, lights and audio inputs (by @marcelveldt in #8650)
+- Mark the librespot Spotify engines as deprecated and warn when Spotify refuses them (by @marcelveldt in #8652)
+- Don't set up a player for a device that went away while it waited (by @marcelveldt in #8653)
+- Show why Apple Music refuses to play a song (by @marcelveldt in #8655)
+- Update airplay-cli to v0.5.23 (by @musicassistant-bot[bot] in #8656)
+- Describe Plex by what it plays: music, audiobooks and podcasts (by @marcelveldt in #8662)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@Kyzcreig, @StartupBros, @arno0392, @danielrheinbay, @lawrence-jeff, @marcelveldt, @maximmaxim345, @stvncode
+
+
 # [2.11.0.dev2026120517] - 05.12.2026
 
 ## 📦 Nightly Release
@@ -168,105 +259,3 @@ _Changes since [2.11.0.dev2026120403](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @andriyor, @jozefKruszynski, @marcelveldt, @stvncode
-
-
-# [2.11.0.dev2026120403] - 04.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026120303](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120303)_
-
-### ⚠ Breaking Changes
-
-- Guest accounts can no longer control players and queues (by @MarvinSchenkel in #8437)
-
-### 🚀 Features and enhancements
-
-- Play playlist songs from your other music services when their own service cannot play them (by @marcelveldt in #8475)
-- Play an album from your other music services when its own service cannot play it (by @marcelveldt in #8476)
-- Seeking on Sonos, DLNA and WiiM speakers no longer restarts the track (by @marcelveldt in #8483)
-- Play track by track on every player that can (by @marcelveldt in #8490)
-- Start playback sooner and keep the volume steady with Automatic volume normalization (by @marcelveldt in #8496)
-- Set expectations when reporting a problem from the troubleshooter (by @marcelveldt in #8502)
-- Sonos: lossless FLAC that can pause, seek and play gapless (by @marcelveldt in #8504)
-- Seeking on Bluesound players no longer restarts the track (by @marcelveldt in #8505)
-- Let Samsung WAM speakers play track by track (by @marcelveldt in #8506)
-- Announcements play over the music in Sendspin groups with AirPlay speakers (by @marcelveldt in #8507)
-- Seeking on Google Cast speakers no longer restarts the track (by @marcelveldt in #8511)
-- Bluesound: lossless FLAC, also track by track (by @marcelveldt in #8514)
-- Google Cast: lossless FLAC that can pause and seek (by @marcelveldt in #8519)
-
-### 🐛 Bugfixes
-
-- Fix a new sync group losing a speaker that leads a playing group (by @JavanPoirier in #8456)
-- Fix YouTube Music artist albums not loading (by @MarvinSchenkel in #8467)
-- Spotify plays the next track gaplessly instead of briefly starting another song (by @marcelveldt in #8473)
-- Keep only an explicit label from iHeartRadio (by @OzGav in #8477)
-- Fix audio analysis waiting forever for providers that don't analyze tracks (by @MarvinSchenkel in #8480)
-- Pressing play on a Sonos speaker after a pause continues the track instead of skipping it (by @marcelveldt in #8488)
-- Fix pause on a Voice PE jumping back to the first track of a flow stream (by @MarvinSchenkel in #8494)
-- Fix AirPlay audio going to the wrong speaker when two devices share a network name (by @marcelveldt in #8501)
-- Keep the tracks you pick together when shuffle is on (by @marcelveldt in #8509)
-- Fix empty Spotify playlists when Spotify leaves out the album of its songs (by @marcelveldt in #8513)
-- Stop showing long descriptions as the album (by @marcelveldt in #8515)
-
-### 🎨 Frontend Changes
-
-- Show long player names as far as they fit (by @stvncode in [#3486](https://github.com/music-assistant/frontend/pull/3486))
-- Make the label on warning buttons easier to read (by @stvncode in [#3478](https://github.com/music-assistant/frontend/pull/3478))
-- Use the warning colour for warning messages (by @stvncode in [#3477](https://github.com/music-assistant/frontend/pull/3477))
-- Line up the Artists and Genres labels in the main menu (by @stvncode in [#3469](https://github.com/music-assistant/frontend/pull/3469))
-- Say where a problem report about a community provider goes (by @marcelveldt in [#3474](https://github.com/music-assistant/frontend/pull/3474))
-- Line up the end of every control in settings forms (by @stvncode in [#3449](https://github.com/music-assistant/frontend/pull/3449))
-- Use pill tabs for users and audiobooks (by @stvncode in [#3471](https://github.com/music-assistant/frontend/pull/3471))
-- Give the provider's custom name dialog the same look as the other settings dialogs (by @stvncode in [#3447](https://github.com/music-assistant/frontend/pull/3447))
-- Line up genre page rows with the rest of the page (by @stvncode in [#3444](https://github.com/music-assistant/frontend/pull/3444))
-- Make the detail page back button match the buttons beside it (by @stvncode in [#3443](https://github.com/music-assistant/frontend/pull/3443))
-- Style the album Tracks heading like the other sections of the page (by @stvncode in [#3442](https://github.com/music-assistant/frontend/pull/3442))
-- Line up audiobook chapters with the rest of the page on a phone (by @stvncode in [#3441](https://github.com/music-assistant/frontend/pull/3441))
-- Centre the empty Live sources message like the other lists (by @stvncode in [#3440](https://github.com/music-assistant/frontend/pull/3440))
-- Give the Last played fields of a smart playlist rule the same height (by @stvncode in [#3439](https://github.com/music-assistant/frontend/pull/3439))
-- Line up the shortcut drag handle with the other menu handles (by @stvncode in [#3437](https://github.com/music-assistant/frontend/pull/3437))
-- Line up the page header the same way in every view (by @stvncode in [#3436](https://github.com/music-assistant/frontend/pull/3436))
-- Match the Load more button to the rest of the app (by @stvncode in [#3430](https://github.com/music-assistant/frontend/pull/3430))
-- Give every settings page the same side margins on a phone (by @stvncode in [#3428](https://github.com/music-assistant/frontend/pull/3428))
-- Put the tags of a Marketplace card on its banner (by @stvncode in [#3409](https://github.com/music-assistant/frontend/pull/3409))
-- Show links in the credits of a community provider (by @marcelveldt in [#3408](https://github.com/music-assistant/frontend/pull/3408))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>24 changes</summary>
-
-- Sendspin speakers remember the set they belong to (by @marcelveldt in #8457)
-- Sendspin sets that were made elsewhere appear as one player (by @marcelveldt in #8458)
-- Ask for confirmation before resetting the library database (by @marcelveldt in #8470)
-- Tidy the settings of sync and universal groups (by @marcelveldt in #8472)
-- Declare the codecs, sample rates and bit depths of every player in one list (by @marcelveldt in #8474)
-- Tidy the Playback settings (by @marcelveldt in #8479)
-- Tidy up playing songs and albums from your other music services (by @marcelveldt in #8481)
-- Use the new Home Assistant Link name (by @marcelveldt in #8482)
-- Bose SoundTouch reports the track it plays from the start (by @marcelveldt in #8486)
-- Keep a universal group playing when a speaker in it is paused on the device or goes offline (by @marcelveldt in #8487)
-- Fix the remote access notice on the API docs page (by @marcelveldt in #8489)
-- Fix flaky Sonos tests that depended on real time (by @marcelveldt in #8491)
-- Test that an item no music service has is only looked up once a week (by @marcelveldt in #8492)
-- Remember related audio for a better starting volume level (by @marcelveldt in #8495)
-- Correct the volume level once while an item plays with Automatic normalization (by @marcelveldt in #8497)
-- Faster starting volume estimate on large libraries (by @marcelveldt in #8498)
-- Grey out the crossfade sample rate setting when it has no effect (by @marcelveldt in #8508)
-- Update airplay-cli to v0.5.21 (by @musicassistant-bot[bot] in #8512)
-- Measure AI Radio host loudness without the loudnorm filter (by @marcelveldt in #8516)
-- Fix flaky stream slot reservation tests that depended on real time (by @marcelveldt in #8517)
-- Run the pre-commit hooks in a worktree's own virtualenv (by @marcelveldt in #8518)
-- Announce releases on Discord (by @marcelveldt in #8520)
-- Let Claude write the highlights of release announcements (by @marcelveldt in #8524)
-- Fix flaky stream rig tests that depended on real time (by @marcelveldt in #8525)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@JavanPoirier, @MarvinSchenkel, @OzGav, @marcelveldt, @stvncode
