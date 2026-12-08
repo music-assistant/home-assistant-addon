@@ -1,3 +1,57 @@
+# [2.11.0.dev2026120803] - 08.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026120703](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120703)_
+
+### 🚀 Features and enhancements
+
+- Start an AirPlay group without the speakers that fail to connect (by @kalebakeits in #7970)
+- Local files: work out a missing album artist from the album's own tracks (by @marcelveldt in #8720)
+- Make the shuffle and repeat buttons work on AirPlay screens such as the HomeView (by @marcelveldt in #8747)
+- Cast speakers show the right time after a seek or resume (by @marcelveldt in #8754)
+
+### 🐛 Bugfixes
+
+- Fix AcoustID's minimum match score being saved as 1.0 (by @marcelveldt in #8665)
+- Raumfeld: default a room to FLAC instead of uncompressed WAV (by @Simanias in #8736)
+- Report every replay of a track to its music service (by @marcelveldt in #8741)
+- Keep syncing an Apple Music library when one page keeps timing out (by @MarvinSchenkel in #8746)
+- Show each audiobook once when searching the library (by @MarvinSchenkel in #8748)
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>18 changes</summary>
+
+- Give a browser player's Sendspin controls only to users who may control players (by @marcelveldt in #8510)
+- Give the bookkeeping of open stream requests its own file (by @marcelveldt in #8729)
+- Move the code for live sources on a player into its own file (by @marcelveldt in #8730)
+- Tidy up the streams code and its tests (by @marcelveldt in #8732)
+- Check in one place whether a live source stream is still the one playing (by @marcelveldt in #8733)
+- Tidy up how the server hands raw audio to AirPlay, Sendspin and Snapcast (by @marcelveldt in #8734)
+- Tidy up small repeats in the stream routes (by @marcelveldt in #8735)
+- Stop retrying an unreachable AirPlay speaker without end (by @marcelveldt in #8737)
+- Update FFmpeg to 9.0.3 (by @MarvinSchenkel in #8738)
+- Test the audio format ffmpeg detects on a real file (by @marcelveldt in #8739)
+- Bump `aiosendspin` to 13.0.0 and retune Hue, LIFX and WLED Lights Sync (by @maximmaxim345 in #8740)
+- Make weak streams tests check the real code (by @marcelveldt in #8742)
+- Make two timing-sensitive tests independent of machine load (by @marcelveldt in #8743)
+- Make the WiiM and Sendspin position tests independent of machine load (by @marcelveldt in #8744)
+- Name the half-second burst of a live source once (by @marcelveldt in #8745)
+- Describe how browsers and apps connect in the Sendspin README (by @marcelveldt in #8751)
+- Update airplay-cli to v0.5.24 (by @musicassistant-bot[bot] in #8752)
+- Connect a remote player to Sendspin once its session is signed in (by @marcelveldt in #8755)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @Simanias, @kalebakeits, @marcelveldt, @maximmaxim345
+
+
 # [2.11.0.dev2026120703] - 07.12.2026
 
 ## 📦 Nightly Release
@@ -211,80 +265,3 @@ _Changes since [2.11.0.dev2026120517](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @Kyzcreig, @StartupBros, @arno0392, @danielrheinbay, @lawrence-jeff, @marcelveldt, @maximmaxim345, @stvncode
-
-
-# [2.11.0.dev2026120517] - 05.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026120503](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120503)_
-
-### 🚀 Features and enhancements
-
-- Send Music Quiz end-of-game stats and awards from the server (by @stvncode in #8589)
-- Tell clients when the server CPU is unsupported (by @MarvinSchenkel in #8600)
-- Play tracks, radio stations and podcast episodes when you tap them (by @marcelveldt in #8601)
-
-### 🐛 Bugfixes
-
-- Show the group's now-playing metadata on bridged AirPlay players (by @malkstar in #7489)
-- Stop the squeezelite queue from jumping back to the previous track after Next (by @MarvinSchenkel in #8372)
-- Keep the Bose SoundTouch notification websocket open on latin-1 frames (by @maprolim in #8468)
-- Fix Tidal tracks skipping a few seconds when a segment download fails (by @MarvinSchenkel in #8493)
-- Bump `aiosendspin` to 12.1.1 to stop losing a sample when audio is resent (by @maximmaxim345 in #8503)
-- Show the title of a radio stream when the listener hears it (by @jordiboehme in #8527)
-- Find the next playlist song from an album saved without an artist (by @OzGav in #8548)
-- Fix some radio stations, like BBC from TuneIn, stopping after a few minutes (by @marcelveldt in #8575)
-- Fix ARD Sounds podcasts failing to open from search (by @marcelveldt in #8578)
-- Show the artwork of Apple Music that an iPhone AirPlays to a HomePod (by @marcelveldt in #8579)
-- Let an admin sync a music source that is not shared with them (by @marcelveldt in #8580)
-- Show the current tracks of a Tidal mix (by @marcelveldt in #8581)
-- Fix play doing nothing on a paused Home Assistant media player (by @marcelveldt in #8582)
-- Show the new state of DLNA players right after play, pause or stop (by @marcelveldt in #8583)
-- Fix Sendspin groups staying on playing after their stream failed (by @marcelveldt in #8584)
-- Stop offering Sendspin on a Cast speaker that can't start it (by @marcelveldt in #8585)
-- Show the current image of library items in recently played lists (by @pcc0x in #8588)
-- Keep a fixed group playing while one of its speakers plays an announcement (by @marcelveldt in #8592)
-- Keep Music Assistant working on CPUs without x86-64-v2 (by @MarvinSchenkel in #8598)
-- Faster playlist migration with Prefer local: skip streaming searches for songs found locally (by @marcelveldt in #8612)
-- Show the current cover when a provider changes an album or track image (by @marcelveldt in #8617)
-
-### 🎨 Frontend Changes
-
-- Help new users fill an empty library page (by @marcelveldt in [#3561](https://github.com/music-assistant/frontend/pull/3561))
-- Warn in Settings when the server CPU is unsupported (by @MarvinSchenkel in [#3558](https://github.com/music-assistant/frontend/pull/3558))
-- Play a podcast episode when you tap it (by @marcelveldt in [#3559](https://github.com/music-assistant/frontend/pull/3559))
-- Hide the play button in list rows on touch when a tap already plays the item (by @MarvinSchenkel in [#3554](https://github.com/music-assistant/frontend/pull/3554))
-- Show Music Timeline bonus questions as lettered choices (by @stvncode in [#3555](https://github.com/music-assistant/frontend/pull/3555))
-- Drag or tap to place the song in Music Timeline (by @stvncode in [#3550](https://github.com/music-assistant/frontend/pull/3550))
-- Show a clear round result on the Music Quiz phone and drop the header cards (by @stvncode in [#3552](https://github.com/music-assistant/frontend/pull/3552))
-- Set up a new Music Quiz game step by step (by @stvncode in [#3549](https://github.com/music-assistant/frontend/pull/3549))
-- Switch to the remaining speaker when you take the selected one out of a paused group (by @marcelveldt in [#3560](https://github.com/music-assistant/frontend/pull/3560))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>14 changes</summary>
-
-- Close the source stream right away when a player stops listening (by @marcelveldt in #8545)
-- Make the descriptions of ten more providers translatable (by @arno0392 in #8557)
-- Ask Spotify for the account's country by name (by @marcelveldt in #8564)
-- Announcements no longer turn up a receiver that handles a speaker's volume (by @marcelveldt in #8574)
-- Let real Squeezebox players play 48 kHz and hi-res sources correctly (by @marcelveldt in #8576)
-- Route LRCLIB and fanart.tv lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8587)
-- Follow the volume and playback of an Apple HomeView (by @marcelveldt in #8593)
-- Mask the requested url in ffmpeg's verbose request log lines (by @marcelveldt in #8597)
-- Fix missing or wrong labels on settings that reuse a shared text (by @marcelveldt in #8599)
-- Add tests for a live source that plays as a queue item (by @marcelveldt in #8604)
-- Keep a used-up proxy budget from holding back a provider's other requests (by @marcelveldt in #8606)
-- Mask decryption keys and cookies in ffmpeg's verbose log lines (by @marcelveldt in #8619)
-- Explain the stream pacing and the other usage policy guards in the streams README (by @marcelveldt in #8620)
-- Wake Bot-MArley's gate on pushes (by @chrisuthe in #8621)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @OzGav, @arno0392, @chrisuthe, @jordiboehme, @malkstar, @maprolim, @marcelveldt, @maximmaxim345, @pcc0x, @stvncode
