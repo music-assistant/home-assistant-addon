@@ -1,3 +1,151 @@
+# [2.11.0rc4] - 08.12.2026
+
+## 📦 RC Release
+
+_Changes since [2.11.0rc3](https://github.com/music-assistant/server/releases/tag/2.11.0rc3)_
+
+### 🚀 Features and enhancements
+
+- squeezelite: show the current title and cover of a live stream on the player (by @PeterPablo in #7941)
+- Start an AirPlay group without the speakers that fail to connect (by @kalebakeits in #7970)
+- Hear a seek in the Spotify app right away on AirPlay speakers (by @LewisSmallwood in #8144)
+- Add iHeartRadio playlists (by @OzGav in #8282)
+- Add a party mode to Hue and LIFX Lights Sync (by @sonic1200 in #8288)
+- Find a VRT MAX station by the names other directories use (by @bollewolle in #8627)
+- Explain why explicit Apple Music tracks don't play (by @marcelveldt in #8699)
+- Local files: work out a missing album artist from the album's own tracks (by @marcelveldt in #8720)
+- Make the shuffle and repeat buttons work on AirPlay screens such as the HomeView (by @marcelveldt in #8747)
+- Cast speakers show the right time after a seek or resume (by @marcelveldt in #8754)
+
+### 🐛 Bugfixes
+
+- Retry provider loads after a connection failure without a traceback (by @balloob in #6567)
+- Resume a single AirPlay speaker by itself when its stream drops (by @willowkap in #8053)
+- Report an external streaming session on a WiiM as the active source (by @n-gras in #8233)
+- Keep a sync group from pulling speakers back after its leader switches to TV (by @axsuul in #8290)
+- Skip tracks with the Bose SoundTouch remote while Music Assistant plays (by @maprolim in #8469)
+- Show the fallback cover when an image's source is not loaded (by @marcelveldt in #8613)
+- Align the VRT MAX tracklist with the audio that is served (by @bollewolle in #8625)
+- Fix AcoustID's minimum match score being saved as 1.0 (by @marcelveldt in #8665)
+- Yield to the event loop while listing podcast feed episodes (by @balloobbot in #8672)
+- Parse podcast feeds in a worker thread (by @balloobbot in #8689)
+- Fix Alexa failing the first play after an idle gap (by @marcelveldt in #8697)
+- Show the release year of tracks in Music Assistant playlists (by @marcelveldt in #8702)
+- A wrong ISRC or MusicBrainz id in a file's tags no longer mixes up tracks and artists (by @marcelveldt in #8704)
+- Keep LinkPlay speakers playing in a group that uses AirPlay (by @marcelveldt in #8718)
+- Raumfeld: default a room to FLAC instead of uncompressed WAV (by @Simanias in #8736)
+- Report every replay of a track to its music service (by @marcelveldt in #8741)
+- Keep syncing an Apple Music library when one page keeps timing out (by @MarvinSchenkel in #8746)
+- Show each audiobook once when searching the library (by @MarvinSchenkel in #8748)
+
+### 🎨 Frontend Changes
+
+- Warn Guess the Song players to send their guess before time runs out (by @stvncode in [#3583](https://github.com/music-assistant/frontend/pull/3583))
+- Warn Music Timeline players to lock in before time runs out (by @stvncode in [#3568](https://github.com/music-assistant/frontend/pull/3568))
+- Let screen readers use the interface language (by @marcelveldt in [#3586](https://github.com/music-assistant/frontend/pull/3586))
+- Fit the Music Quiz finale podium on a phone held sideways (by @stvncode in [#3582](https://github.com/music-assistant/frontend/pull/3582))
+- Make the Music Quiz award and stat icons easier to see in light mode (by @stvncode in [#3581](https://github.com/music-assistant/frontend/pull/3581))
+- Fit the Music Quiz finale on 960x540 TVs and phones (by @stvncode in [#3575](https://github.com/music-assistant/frontend/pull/3575))
+- Make the Music Quiz green ticks and points easier to read in light mode (by @stvncode in [#3572](https://github.com/music-assistant/frontend/pull/3572))
+- Show covers in a queue that another user started (by @marcelveldt in [#3557](https://github.com/music-assistant/frontend/pull/3557))
+- Let decimal setting sliders move in finer steps (by @marcelveldt in [#3580](https://github.com/music-assistant/frontend/pull/3580))
+- Show only what a music source is set up for in its labels and on empty library pages (by @marcelveldt in [#3587](https://github.com/music-assistant/frontend/pull/3587))
+- Give Tap & play its own page in your profile (by @marcelveldt in [#3585](https://github.com/music-assistant/frontend/pull/3585))
+- Hide Troubleshoot for screens, lights and audio inputs (by @marcelveldt in [#3579](https://github.com/music-assistant/frontend/pull/3579))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>78 changes</summary>
+
+- Bump torchaudio from 2.11.0 to 2.11.1 (by @dependabot[bot] in #7444)
+- Give a browser player's Sendspin controls only to users who may control players (by @marcelveldt in #8510)
+- Pace live sources before ffmpeg, so a Spotify Connect skip plays sooner (by @andriyor in #8537)
+- Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (by @dependabot[bot] in #8608)
+- Bump alexapy from 1.37.0 to 1.40.0 (by @dependabot[bot] in #8609)
+- Bump python-google-drive-api from 0.1.0 to 0.2.1 (by @dependabot[bot] in #8610)
+- Bump chardet from 7.6.0 to 7.7.0 (by @dependabot[bot] in #8611)
+- Prepare the stream of a queue item in one step (by @marcelveldt in #8654)
+- Let the provider proxy answer MusicBrainz lookups in one go (by @marcelveldt in #8659)
+- Send squeezelite players set to mono, left or right one channel in a group (by @marcelveldt in #8660)
+- Ask to switch to Spotify Soloist when Spotify refuses an account on librespot (by @marcelveldt in #8666)
+- Route TheAudioDB lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8667)
+- Share the stream test helpers instead of importing them from other tests (by @marcelveldt in #8668)
+- Route Last.fm recommendation lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8669)
+- Route RadioBrowser lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8670)
+- Split the stream of a queue item into small steps (by @marcelveldt in #8671)
+- Route Internet Archive and Phish.in lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8673)
+- Share the ffmpeg check and the encoder bypass of the stream tests (by @marcelveldt in #8674)
+- Fix group tests that sometimes failed to start playing (by @marcelveldt in #8675)
+- Keep playback smooth while large podcasts and library listings load (by @marcelveldt in #8676)
+- Release Spotify Connect when a speaker that streams over HLS is stopped (by @marcelveldt in #8677)
+- Route TuneIn searches and station details through the Music Assistant proxy (switched off) (by @marcelveldt in #8678)
+- Route Tidal catalog lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8679)
+- Let Home Assistant browse music as the person using it (by @balloobbot in #8680)
+- No server error when a speaker asks for a live source that is gone (by @marcelveldt in #8681)
+- Clearer names in the streams code for the streams of a queue (by @marcelveldt in #8682)
+- Cover repeat one in the streams tests (by @marcelveldt in #8683)
+- Make two sentences in the streams README exact (by @marcelveldt in #8684)
+- Give a Sendspin speaker its own player again when it leaves a set during its setup (by @marcelveldt in #8685)
+- Fix Sendspin and squeezelite tests that sometimes failed on a busy machine (by @marcelveldt in #8686)
+- Run more of the real streams code in the stream route tests (by @marcelveldt in #8687)
+- Keep playback smooth while large playlists are fetched from a music service (by @marcelveldt in #8688)
+- Move Spotify Connect playback to the player that selects it, at its position (by @marcelveldt in #8690)
+- Fix a MusicBrainz test that counted a repeated search (by @marcelveldt in #8691)
+- Stop a live source right away, also while it plays no audio (by @marcelveldt in #8692)
+- Ask MusicBrainz once per title when looking up a track by name (by @marcelveldt in #8693)
+- Let go of Spotify Connect and line-in sooner when a speaker stops on its own (by @marcelveldt in #8694)
+- Keep the cache when the library database is upgraded (by @marcelveldt in #8695)
+- Remove unused code from audio streaming (by @marcelveldt in #8696)
+- Clean up the old way live sources like Spotify Connect played from the queue (by @marcelveldt in #8698)
+- Bump transformers from 5.23.0 to 5.25.1 (by @dependabot[bot] in #8700)
+- Bump mypy from 2.3.0 to 2.4.1 (by @dependabot[bot] in #8701)
+- Split the continuous stream of a queue into small steps (by @marcelveldt in #8703)
+- End a continuous or live source stream cleanly when its encode fails (by @marcelveldt in #8706)
+- Write each remaining crossfade rule once (by @marcelveldt in #8707)
+- Move the choice how a queue item goes out into its own file (by @marcelveldt in #8708)
+- Warn only once about a Sonos speaker that keeps running out of audio (by @marcelveldt in #8709)
+- Let a user with limited music sources start a live source from Home Assistant (by @marcelveldt in #8710)
+- Fix an AirPlay test that made other tests fail at random (by @marcelveldt in #8711)
+- Show the right play time for radio on Sonos speakers (by @marcelveldt in #8712)
+- Keep all user accounts when the login database can't be read at startup (by @marcelveldt in #8713)
+- Make the playback owner lookup a public players method (by @marcelveldt in #8714)
+- Pace Phish.in requests and let background lookups wait out a used-up proxy budget (by @marcelveldt in #8715)
+- Tidy up the single-track stream code (by @marcelveldt in #8716)
+- Pace RadioBrowser requests (by @marcelveldt in #8717)
+- Keep Internet Archive lookups on the Music Assistant proxy after a download error (switched off) (by @marcelveldt in #8719)
+- Steadier radio titles when a station repeats its title or reconnects (by @marcelveldt in #8722)
+- Report crossfaded tracks to Qobuz, Deezer and Yandex Music only when they play (by @marcelveldt in #8723)
+- Make the streaming tests check the real crossfade (by @marcelveldt in #8725)
+- Add tests for three recent player fixes (by @marcelveldt in #8726)
+- Give the bookkeeping of open stream requests its own file (by @marcelveldt in #8729)
+- Move the code for live sources on a player into its own file (by @marcelveldt in #8730)
+- Bring the streams documentation up to date (by @marcelveldt in #8731)
+- Tidy up the streams code and its tests (by @marcelveldt in #8732)
+- Check in one place whether a live source stream is still the one playing (by @marcelveldt in #8733)
+- Tidy up how the server hands raw audio to AirPlay, Sendspin and Snapcast (by @marcelveldt in #8734)
+- Tidy up small repeats in the stream routes (by @marcelveldt in #8735)
+- Stop retrying an unreachable AirPlay speaker without end (by @marcelveldt in #8737)
+- Update FFmpeg to 9.0.3 (by @MarvinSchenkel in #8738)
+- Test the audio format ffmpeg detects on a real file (by @marcelveldt in #8739)
+- Bump `aiosendspin` to 13.0.0 and retune Hue, LIFX and WLED Lights Sync (by @maximmaxim345 in #8740)
+- Make weak streams tests check the real code (by @marcelveldt in #8742)
+- Make two timing-sensitive tests independent of machine load (by @marcelveldt in #8743)
+- Make the WiiM and Sendspin position tests independent of machine load (by @marcelveldt in #8744)
+- Name the half-second burst of a live source once (by @marcelveldt in #8745)
+- Describe how browsers and apps connect in the Sendspin README (by @marcelveldt in #8751)
+- Update airplay-cli to v0.5.24 (by @musicassistant-bot[bot] in #8752)
+- Connect a remote player to Sendspin once its session is signed in (by @marcelveldt in #8755)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@LewisSmallwood, @MarvinSchenkel, @OzGav, @PeterPablo, @Simanias, @andriyor, @axsuul, @balloob, @balloobbot, @bollewolle, @kalebakeits, @maprolim, @marcelveldt, @maximmaxim345, @n-gras, @sonic1200, @stvncode, @willowkap
+
+
 # [2.11.0rc3] - 06.12.2026
 
 ## 📦 RC Release
@@ -230,190 +378,3 @@ _Changes since [2.11.0rc1](https://github.com/music-assistant/server/releases/ta
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @andriyor, @jozefKruszynski, @marcelveldt, @stvncode
-
-
-# [2.11.0rc1] - 04.12.2026
-
-## 📦 RC Release
-
-_Changes since [2.11.0b14](https://github.com/music-assistant/server/releases/tag/2.11.0b14)_
-
-### ⚠ Breaking Changes
-
-- Bump `aiosendspin` to 12.0.0 and remove legacy device management (by @maximmaxim345 in #8397)
-- Guest accounts can no longer control players and queues (by @MarvinSchenkel in #8437)
-
-### 🚀 Features and enhancements
-
-- Add speaker calibration to the Sendspin provider (by @chrisuthe in #7976)
-- Bug fixes for BBC Sounds (by @kieranhogg in #8192)
-- Minor improvements to BBC Sounds (by @kieranhogg in #8193)
-- Add recommended albums and playlists to Apple Music recommendations (by @slukedev in #8270)
-- Add Spotify recently played albums and playlists row (by @bdunn44 in #8308)
-- Show the song and program that play on ARD Sounds radio stations (by @jordiboehme in #8335)
-- ARD Sounds: browse the shows by category (by @jordiboehme in #8342)
-- Give Emby albums and artists their MusicBrainz ids (by @EspenOst in #8377)
-- Preserve album disc subtitles from local file tags (by @tgorochowik in #8382)
-- Take elapsed times with a fraction of a second from the models (by @MarvinSchenkel in #8399)
-- Log when an artist found through a streaming link has another name on MusicBrainz (by @OzGav in #8400)
-- Keep the fraction of a second in the playback position of queues and live sources (by @MarvinSchenkel in #8401)
-- Add on-demand playback and catalogue search to Pandora (by @chrisuthe in #8406)
-- Disable Pandora's high quality option for accounts without it (by @chrisuthe in #8407)
-- Add a troubleshooter for playback problems to a player's settings (by @marcelveldt in #8410)
-- Let WiiM and Sonos S1 speakers pause, resume and seek by themselves in a track (by @marcelveldt in #8412)
-- Raumfeld: give a track its real length and let the speaker fetch it in parts when flow mode is off (by @marcelveldt in #8415)
-- Replace the flow mode switch with a playback method setting (by @marcelveldt in #8416)
-- Troubleshooter for music sources, plugins and more player problems (by @marcelveldt in #8420)
-- Read all local files again after changing the album artist setting (by @marcelveldt in #8427)
-- Troubleshoot with the help of AI (by @marcelveldt in #8428)
-- Plex: add, remove and reorder playlist tracks (by @chrisuthe in #8430)
-- Reorder tracks in Jellyfin playlists (by @MarvinSchenkel in #8440)
-- Crossfade and the audio overlay follow the playback method (by @marcelveldt in #8441)
-- Offer Sendspin Sync from the troubleshooter's out of sync step (by @chrisuthe in #8443)
-- Play each track as a file of its own on Bluesound players by default (by @marcelveldt in #8445)
-- AI radio follows the playback method (by @marcelveldt in #8446)
-- Bump `aiosendspin` to 12.1.0 so a speaker can return to its stereo pair by itself (by @marcelveldt in #8447)
-- Play announcements on Sendspin speakers without stopping the music (by @marcelveldt in #8450)
-- A continuous stream keeps the sample rate of its first track (by @marcelveldt in #8453)
-- Pause, resume and seek in podcast episodes and audiobooks on the speaker itself (by @marcelveldt in #8454)
-- Start players on lossless WAV by default (by @marcelveldt in #8459)
-- Let MPD players play track by track (by @marcelveldt in #8462)
-- Remember the loudness of radio stations, podcasts and audiobooks after the first listen (by @marcelveldt in #8463)
-- Play playlist songs from your other music services when their own service cannot play them (by @marcelveldt in #8475)
-- Play an album from your other music services when its own service cannot play it (by @marcelveldt in #8476)
-- Seeking on Sonos, DLNA and WiiM speakers no longer restarts the track (by @marcelveldt in #8483)
-- Play track by track on every player that can (by @marcelveldt in #8490)
-- Start playback sooner and keep the volume steady with Automatic volume normalization (by @marcelveldt in #8496)
-- Set expectations when reporting a problem from the troubleshooter (by @marcelveldt in #8502)
-- Sonos: lossless FLAC that can pause, seek and play gapless (by @marcelveldt in #8504)
-- Seeking on Bluesound players no longer restarts the track (by @marcelveldt in #8505)
-- Let Samsung WAM speakers play track by track (by @marcelveldt in #8506)
-- Announcements play over the music in Sendspin groups with AirPlay speakers (by @marcelveldt in #8507)
-- Seeking on Google Cast speakers no longer restarts the track (by @marcelveldt in #8511)
-- Bluesound: lossless FLAC, also track by track (by @marcelveldt in #8514)
-- Google Cast: lossless FLAC that can pause and seek (by @marcelveldt in #8519)
-
-### 🐛 Bugfixes
-
-- Keep Spotify Connect playback positions to the millisecond (by @ivbeck in #7541)
-- Let Refresh item fix an artist that got another artist's MusicBrainz details (by @OzGav in #8267)
-- Give each self-titled album its own folder in Local files (by @OzGav in #8294)
-- Show the radio station's error message when it refuses to play (by @OzGav in #8344)
-- Fix AirPlay speakers stuck on "password required" after a busy pairing attempt (by @MarvinSchenkel in #8371)
-- Show the announcement volume setting a speaker really uses (by @marcelveldt in #8386)
-- Fix the Sendspin position of sped up audiobooks and podcasts (by @maximmaxim345 in #8390)
-- Keep a Sonos track playing when the speaker reports a hiccup it recovers from (by @marcelveldt in #8391)
-- Keep the queue's progress when a second flow stream request drops (by @MarvinSchenkel in #8395)
-- Clear a leftover AirPlay password when reconfiguring a player (by @MarvinSchenkel in #8396)
-- Name a Sendspin group after the group player that holds it (by @chrisuthe in #8402)
-- Keep the milliseconds of a Spotify Connect track's length (by @MarvinSchenkel in #8403)
-- Keep queued tracks on an Endless Mix, and play a "Play next" album as a whole (by @marcelveldt in #8404)
-- Retry connection if Jellyfin is initially unavailable (by @dmitryikh in #8408)
-- Take the Pandora stream over when a station is looked up by id (by @chrisuthe in #8409)
-- Fix a sync group staying 'playing' after another sync group takes its speakers (by @MarvinSchenkel in #8417)
-- Keep guest accounts from changing their own username or password (by @MarvinSchenkel in #8418)
-- Only serve SVG data for the SVG image format (by @MarvinSchenkel in #8419)
-- WebDAV: only load artwork from inside the configured share (by @MarvinSchenkel in #8422)
-- Fix Sendspin controls while Spotify Connect or a line-in plays (by @maximmaxim345 in #8423)
-- Only add provider credentials to the provider's own artwork paths (by @MarvinSchenkel in #8425)
-- Back off when refreshing the SoundCloud access token fails (by @MarvinSchenkel in #8434)
-- Fix a new sync group losing a speaker that leads a playing group (by @JavanPoirier in #8456)
-- Fix empty Spotify playlists when using your own Client ID (by @marcelveldt in #8461)
-- Fix YouTube Music artist albums not loading (by @MarvinSchenkel in #8467)
-- Spotify plays the next track gaplessly instead of briefly starting another song (by @marcelveldt in #8473)
-- Keep only an explicit label from iHeartRadio (by @OzGav in #8477)
-- Fix audio analysis waiting forever for providers that don't analyze tracks (by @MarvinSchenkel in #8480)
-- Pressing play on a Sonos speaker after a pause continues the track instead of skipping it (by @marcelveldt in #8488)
-- Fix pause on a Voice PE jumping back to the first track of a flow stream (by @MarvinSchenkel in #8494)
-- Fix AirPlay audio going to the wrong speaker when two devices share a network name (by @marcelveldt in #8501)
-- Keep the tracks you pick together when shuffle is on (by @marcelveldt in #8509)
-- Fix empty Spotify playlists when Spotify leaves out the album of its songs (by @marcelveldt in #8513)
-- Stop showing long descriptions as the album (by @marcelveldt in #8515)
-
-### 🎨 Frontend Changes
-
-- Pick the right plural form in background task schedule labels (by @OzGav in [#3372](https://github.com/music-assistant/frontend/pull/3372))
-- Make the header of a provider's settings page compact on a phone (by @marcelveldt in [#3374](https://github.com/music-assistant/frontend/pull/3374))
-- Add a troubleshooter for playback problems to a player's settings (by @marcelveldt in [#3389](https://github.com/music-assistant/frontend/pull/3389))
-- Show "Add to the mix" when the queue plays a mix (by @marcelveldt in [#3388](https://github.com/music-assistant/frontend/pull/3388))
-- Display disc subtitles in album track headings (by @tgorochowik in [#3375](https://github.com/music-assistant/frontend/pull/3375))
-- Bump marked from 18.2.1 to 18.3.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3377](https://github.com/music-assistant/frontend/pull/3377))
-- Bump dompurify from 3.4.17 to 3.5.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3381](https://github.com/music-assistant/frontend/pull/3381))
-- Bump @vue/test-utils from 2.5.1 to 2.6.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3382](https://github.com/music-assistant/frontend/pull/3382))
-- Bump vite from 8.3.8 to 8.4.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3384](https://github.com/music-assistant/frontend/pull/3384))
-- Bump typescript-eslint from 8.73.0 to 8.74.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3379](https://github.com/music-assistant/frontend/pull/3379))
-- Bump eslint from 10.15.0 to 10.16.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3383](https://github.com/music-assistant/frontend/pull/3383))
-- Bump @tanstack/vue-form from 1.33.5 to 1.33.6 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3378](https://github.com/music-assistant/frontend/pull/3378))
-- Bump vue-i18n from 11.4.23 to 11.4.24 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3386](https://github.com/music-assistant/frontend/pull/3386))
-- Bump lint-staged from 17.6.1 to 17.6.2 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3385](https://github.com/music-assistant/frontend/pull/3385))
-- Make the header of a player's settings page compact on a phone (by @marcelveldt in [#3387](https://github.com/music-assistant/frontend/pull/3387))
-- Show the crossfade button as unavailable when the player can not crossfade (by @marcelveldt in [#3404](https://github.com/music-assistant/frontend/pull/3404))
-- Open Sendspin Sync from the troubleshooter's out of sync step (by @chrisuthe in [#3400](https://github.com/music-assistant/frontend/pull/3400))
-- Set up the provider a provider needs first, and offer what builds on it (by @marcelveldt in [#3398](https://github.com/music-assistant/frontend/pull/3398))
-- Add the Sendspin Sync page to line up speaker timing (by @chrisuthe in [#3277](https://github.com/music-assistant/frontend/pull/3277))
-- Describe a problem in your own words in the troubleshooter (by @marcelveldt in [#3397](https://github.com/music-assistant/frontend/pull/3397))
-- Show long player names as far as they fit (by @stvncode in [#3486](https://github.com/music-assistant/frontend/pull/3486))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>50 changes</summary>
-
-- Stop using a podcast's website as its address (by @OzGav in #8274)
-- Point DEVELOPMENT.md to the contributor docs (by @marcelveldt in #8297)
-- Keep a library podcast's episode count up to date (by @OzGav in #8305)
-- Tidy up method order in the player providers (by @OzGav in #8330)
-- Tidy up method order in the remaining providers (by @OzGav in #8332)
-- Play announcements to several speakers of one group at the same time (by @marcelveldt in #8384)
-- Keep paused AirPlay speakers connected for the full pause timeout (by @marcelveldt in #8385)
-- Wake the PR bot when someone writes to it (by @chrisuthe in #8387)
-- Point developers to the end-to-end test lab (by @MarvinSchenkel in #8392)
-- Split Pandora parsers into their own module (by @chrisuthe in #8405)
-- Remember the exact length of every track once it has played (by @marcelveldt in #8411)
-- Let a universal group go of a Cast speaker that another app took over (by @marcelveldt in #8413)
-- Fix flaky Sonos hand-over test that timed the give-up on real time (by @MarvinSchenkel in #8424)
-- Start a track at its beginning on WiiM and other LinkPlay speakers that play through DLNA (by @marcelveldt in #8429)
-- Also read podcast episodes again when reading all local files again (by @marcelveldt in #8431)
-- Keep the options of WebDAV and cloud file sources in line with Local files (by @marcelveldt in #8432)
-- Add a second maintainer for nugs.net (by @marcelveldt in #8433)
-- Let players declare their playback methods directly (by @marcelveldt in #8436)
-- Show a storage location that went away as unavailable at once (by @marcelveldt in #8438)
-- Tell the unmaintained providers about each server release (by @marcelveldt in #8439)
-- Explain why the AI troubleshooter leaves out a suggested setting (by @marcelveldt in #8442)
-- Bump the stable base image to 1.7.3 (by @MarvinSchenkel in #8444)
-- Share the announcement mixing helpers of AirPlay with other players (by @marcelveldt in #8448)
-- Start the next track from Music Assistant on players that play track by track (by @marcelveldt in #8452)
-- Tell clients whether crossfade can be switched on for a queue (by @marcelveldt in #8455)
-- Sendspin speakers remember the set they belong to (by @marcelveldt in #8457)
-- Sendspin sets that were made elsewhere appear as one player (by @marcelveldt in #8458)
-- Stop declaring an estimated length for a track stream (by @marcelveldt in #8460)
-- Seek in every podcast episode of a queue, not only the first (by @marcelveldt in #8464)
-- Send WAV to a Sonos speaker in 16 bit (by @marcelveldt in #8466)
-- Ask for confirmation before resetting the library database (by @marcelveldt in #8470)
-- Tidy the settings of sync and universal groups (by @marcelveldt in #8472)
-- Declare the codecs, sample rates and bit depths of every player in one list (by @marcelveldt in #8474)
-- Tidy the Playback settings (by @marcelveldt in #8479)
-- Tidy up playing songs and albums from your other music services (by @marcelveldt in #8481)
-- Use the new Home Assistant Link name (by @marcelveldt in #8482)
-- Bose SoundTouch reports the track it plays from the start (by @marcelveldt in #8486)
-- Keep a universal group playing when a speaker in it is paused on the device or goes offline (by @marcelveldt in #8487)
-- Fix the remote access notice on the API docs page (by @marcelveldt in #8489)
-- Fix flaky Sonos tests that depended on real time (by @marcelveldt in #8491)
-- Test that an item no music service has is only looked up once a week (by @marcelveldt in #8492)
-- Remember related audio for a better starting volume level (by @marcelveldt in #8495)
-- Correct the volume level once while an item plays with Automatic normalization (by @marcelveldt in #8497)
-- Faster starting volume estimate on large libraries (by @marcelveldt in #8498)
-- Grey out the crossfade sample rate setting when it has no effect (by @marcelveldt in #8508)
-- Update airplay-cli to v0.5.21 (by @musicassistant-bot[bot] in #8512)
-- Measure AI Radio host loudness without the loudnorm filter (by @marcelveldt in #8516)
-- Fix flaky stream slot reservation tests that depended on real time (by @marcelveldt in #8517)
-- Run the pre-commit hooks in a worktree's own virtualenv (by @marcelveldt in #8518)
-- Announce releases on Discord (by @marcelveldt in #8520)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@EspenOst, @JavanPoirier, @MarvinSchenkel, @OzGav, @bdunn44, @chrisuthe, @dmitryikh, @ivbeck, @jordiboehme, @kieranhogg, @marcelveldt, @maximmaxim345, @slukedev, @stvncode, @tanstack, @tgorochowik, @vue
