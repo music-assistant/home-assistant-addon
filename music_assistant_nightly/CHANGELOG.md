@@ -1,3 +1,74 @@
+# [2.11.0.dev2026120903] - 09.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026120803](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120803)_
+
+### 🚀 Features and enhancements
+
+- Update Yandex Music Connect (Ynison) provider to v4.4.13: Ynison go-away handling and official-client alignment (by @trudenboy in #7220)
+- Show Bluesound library playback as a Library source (by @Cyanogenbot in #7291)
+- Update Zvuk Music provider to v1.8.12: Reorder playlist tracks (PLAYLIST_TRACKS_MOVE) (by @trudenboy in #8749)
+- Local files: better titles, artists and track numbers for files without tags (by @marcelveldt in #8756)
+- Local files: album and artist from the folder for files without those tags (by @marcelveldt in #8767)
+- Local files: recognise an album without album tags through MusicBrainz (by @marcelveldt in #8777)
+- Local files: a recognised album gets its track titles and artists from MusicBrainz (by @marcelveldt in #8785)
+
+### 🐛 Bugfixes
+
+- Show artist images in the statistics (by @stvncode in #8750)
+- Keep syncing an Apple Music library when a rate limit follows a page that keeps timing out (by @MarvinSchenkel in #8758)
+- Update Yandex Station provider to v1.8.1: skip link-local addresses when selecting Glagol host (by @trudenboy in #8760)
+- Keep a Sendspin speaker that left its group out until the next play (by @maximmaxim345 in #8761)
+- Show the new position on Sendspin displays after a seek in an external source (by @maximmaxim345 in #8762)
+- Clear Sendspin artwork that belongs to another item (by @maximmaxim345 in #8763)
+- Fix missing untrusted code warning when pairing Sendspin devices (by @maximmaxim345 in #8764)
+- Report replays to the music service on speakers that fetch tracks as files (by @marcelveldt in #8766)
+- Keep a Sendspin stereo pair together when one speaker switches groups (by @maximmaxim345 in #8771)
+- Measure radio stations again on every play with Automatic volume normalization (by @marcelveldt in #8778)
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>27 changes</summary>
+
+- Bump yandex-music to 3.2.3 for KION Music (v3.0.13) and Yandex Music (by @trudenboy in #8759)
+- Make your own browser or app player available over remote access (by @marcelveldt in #8769)
+- MusicBrainz: recognise an album by its track list (by @marcelveldt in #8770)
+- Make more clock-based tests independent of machine load (by @marcelveldt in #8776)
+- Explain in the streams README when a crossfade mode change takes effect (by @marcelveldt in #8779)
+- Keep your own browser or app player available after a reconnect (by @marcelveldt in #8781)
+- Bump aioslimproto to 3.6.13 (by @marcelveldt in #8782)
+- Make the Sendspin timer tests independent of machine load (by @marcelveldt in #8783)
+- Keep an AirPlay group playing when one of its speakers stops responding (by @marcelveldt in #8784)
+- Make the native source skip test independent of machine load (by @marcelveldt in #8787)
+- Play the original file from Jellyfin, without a server transcode (by @marcelveldt in #8788)
+- Measure items without a loudness value under Measured loudness (by @marcelveldt in #8789)
+- Correct the players controller README (by @marcelveldt in #8792)
+- Correct the docstrings of the player models (by @marcelveldt in #8794)
+- Make the player scenario texts match their tests (by @marcelveldt in #8795)
+- Correct the docstrings and comments of the players controller (by @marcelveldt in #8797)
+- Tidy up leftovers in the player tests (by @marcelveldt in #8804)
+- Make the volume and idle power off tests independent of machine load (by @marcelveldt in #8805)
+- Make the power and announcement parts of the players README easier to read (by @marcelveldt in #8807)
+- Sort the player scenarios into chapters by topic (by @marcelveldt in #8810)
+- Move the player model's helper functions to a file of their own (by @marcelveldt in #8811)
+- Make the lock ordering part of the players README easier to follow (by @marcelveldt in #8815)
+- Make the player tests check what their names say (by @marcelveldt in #8824)
+- Make the player scenario tests check what their descriptions say (by @marcelveldt in #8825)
+- Make the smart plug scenarios easier to read (by @marcelveldt in #8826)
+- Make the group power-on scenarios easier to read (by @marcelveldt in #8827)
+- Make the pause scenarios easier to read (by @marcelveldt in #8828)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@Cyanogenbot, @MarvinSchenkel, @marcelveldt, @maximmaxim345, @stvncode, @trudenboy
+
+
 # [2.11.0.dev2026120803] - 08.12.2026
 
 ## 📦 Nightly Release
@@ -174,94 +245,3 @@ _Changes since [2.11.0.dev2026120603](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @LewisSmallwood, @OzGav, @PeterPablo, @andriyor, @axsuul, @balloob, @balloobbot, @bollewolle, @maprolim, @marcelveldt, @n-gras, @sonic1200, @stvncode, @willowkap
-
-
-# [2.11.0.dev2026120603] - 06.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026120517](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120517)_
-
-### 🚀 Features and enhancements
-
-- Alexa: send the player id and track timing to the skill (by @arno0392 in #8252)
-- Squeezelite: offer the mute to Music Assistant again and keep it (by @lawrence-jeff in #8528)
-- Make what clicking an item does a personal setting (by @marcelveldt in #8635)
-
-### 🐛 Bugfixes
-
-- Use the saved streaming mode of an AirPlay speaker whose AirPlay 2 record arrives late (by @Kyzcreig in #8284)
-- Fix center and rear channels of Sendspin line-ins with 3 or 4 channels (by @maximmaxim345 in #8547)
-- Clear stale Chromecast playback after reconnect (by @StartupBros in #8590)
-- Rank Spotify tracks as lossless when Spotify plays them lossless (by @marcelveldt in #8595)
-- Crossfade the first songs from Spotify and YouTube Music on Sendspin players (by @marcelveldt in #8596)
-- Reach an artist's older releases on Deezer by scrolling past the newest 100 (by @marcelveldt in #8634)
-- Show dashboards again on Samsung TVs with Google Cast (by @marcelveldt in #8651)
-- Keep Yandex Stations connected when they report an empty player state (by @marcelveldt in #8663)
-
-### 🎨 Frontend Changes
-
-- Choose in your profile what clicking an item does (by @marcelveldt in [#3566](https://github.com/music-assistant/frontend/pull/3566))
-- Use the right heading level on the Music Quiz status cards (by @stvncode in [#3573](https://github.com/music-assistant/frontend/pull/3573))
-- Show the same Music Quiz round result on every screen, even when a player leaves (by @stvncode in [#3571](https://github.com/music-assistant/frontend/pull/3571))
-- Run the Music Quiz from one compact control strip on the host page (by @stvncode in [#3563](https://github.com/music-assistant/frontend/pull/3563))
-- Show the fastest answer, who's ready and end-of-game awards on the Music Quiz host screens (by @stvncode in [#3562](https://github.com/music-assistant/frontend/pull/3562))
-- Show players their own stats at the end of a Music Quiz (by @stvncode in [#3545](https://github.com/music-assistant/frontend/pull/3545))
-- Skip the Music Quiz confetti when nobody scored (by @stvncode in [#3574](https://github.com/music-assistant/frontend/pull/3574))
-- Fit the Music Quiz TV finale on a 720p screen (by @stvncode in [#3570](https://github.com/music-assistant/frontend/pull/3570))
-- Fix three accessibility gaps on the Music Quiz player screen (by @stvncode in [#3569](https://github.com/music-assistant/frontend/pull/3569))
-- Show tied Music Quiz winners on the podium and hide it when nobody scored (by @stvncode in [#3567](https://github.com/music-assistant/frontend/pull/3567))
-- Show a music service's releases newest first in the artist's see-all view (by @marcelveldt in [#3564](https://github.com/music-assistant/frontend/pull/3564))
-- Let DSP filters be edited while DSP is off (by @marcelveldt in [#3556](https://github.com/music-assistant/frontend/pull/3556))
-- Hide the playback and DSP settings for screens, lights and audio inputs (by @marcelveldt in [#3578](https://github.com/music-assistant/frontend/pull/3578))
-- Hide the play button on live sources on touch, since a tap already plays them (by @marcelveldt in [#3577](https://github.com/music-assistant/frontend/pull/3577))
-- Fix the group and volume panels opening on top of each other on phones (by @marcelveldt in [#3576](https://github.com/music-assistant/frontend/pull/3576))
-- Make the cards on the settings page consistent (by @marcelveldt in [#3565](https://github.com/music-assistant/frontend/pull/3565))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>34 changes</summary>
-
-- Resolve the playback owner of a player in one place (by @marcelveldt in #8591)
-- TIDAL: Switch getting lyrics to TIDAL's official OpenAPI (by @danielrheinbay in #8594)
-- Keep the numbers that pace a stream together in one place (by @marcelveldt in #8602)
-- Fix crossfades ending up shorter than set on players that get one continuous stream (by @marcelveldt in #8603)
-- Route Apple Music catalog lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8607)
-- Move the choice of which copy of a track plays into its own file (by @marcelveldt in #8614)
-- Give the list of kept streams its own file and names that fit (by @marcelveldt in #8616)
-- Route Spotify catalog lookups through the Music Assistant proxy (switched off) (by @marcelveldt in #8618)
-- Play each Spotify track in its own Soloist run (by @marcelveldt in #8622)
-- Move the radio station code into its own file (by @marcelveldt in #8623)
-- One rule for crossfading a single track, for every player (by @marcelveldt in #8624)
-- Share the crossfade size and mode rules between the two queue streams (by @marcelveldt in #8628)
-- Show local files, cloud drives, WebDAV and Plex in the Marketplace filters (by @marcelveldt in #8629)
-- Check a stream request for a queue in one shared step (by @marcelveldt in #8631)
-- Split the volume normalization setup out of the queue item stream (by @marcelveldt in #8632)
-- Make the radio title timing test independent of how fast it runs (by @marcelveldt in #8633)
-- Keep a Music Quiz round's result and fastest answer fixed once it's revealed (by @stvncode in #8636)
-- Only give the Music Quiz closest call award to real close calls (by @stvncode in #8637)
-- Make the streams README easier to read (by @marcelveldt in #8638)
-- Share the test rigs of the stream routes in one helper module (by @marcelveldt in #8639)
-- Don't count the saved power and mute of a squeezelite player as a user setting (by @marcelveldt in #8640)
-- Remove the unused lyrics parameter of the TIDAL track parser (by @marcelveldt in #8641)
-- Add a README for the WiiM provider (by @marcelveldt in #8642)
-- Fix flaky stream tests that depended on real time (by @marcelveldt in #8644)
-- Spotify lookups the proxy answers no longer wait their turn (by @marcelveldt in #8646)
-- Explain the audio buffer and the audio handling in the streams README (by @marcelveldt in #8647)
-- Remove the unused next-track hint for music providers (by @marcelveldt in #8648)
-- Test the stream routes against the real streams controller (by @marcelveldt in #8649)
-- Hide audio settings for screens, lights and audio inputs (by @marcelveldt in #8650)
-- Mark the librespot Spotify engines as deprecated and warn when Spotify refuses them (by @marcelveldt in #8652)
-- Don't set up a player for a device that went away while it waited (by @marcelveldt in #8653)
-- Show why Apple Music refuses to play a song (by @marcelveldt in #8655)
-- Update airplay-cli to v0.5.23 (by @musicassistant-bot[bot] in #8656)
-- Describe Plex by what it plays: music, audiobooks and podcasts (by @marcelveldt in #8662)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@Kyzcreig, @StartupBros, @arno0392, @danielrheinbay, @lawrence-jeff, @marcelveldt, @maximmaxim345, @stvncode
