@@ -1,3 +1,68 @@
+# [2.11.0.dev2026121101] - 11.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026121003](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121003)_
+
+### 🚀 Features and enhancements
+
+- Share smart playlists with your household, like built-in playlists (by @MarvinSchenkel in #8774)
+- Refresh the Plex Discover rows after a library change is synced (by @RyanAtTanagra in #8848)
+- Yandex Music Connect (Ynison): add volume sync and harden WebSocket client (by @trudenboy in #8855)
+- Playing a track keeps the queue only while it is in use (by @marcelveldt in #8884)
+
+### 🐛 Bugfixes
+
+- Drop playlist artwork the built-in provider refuses to serve (by @ryanmac8 in #8775)
+- Fix builtin playlist tracks playing from the wrong Local files source while a share is down (by @MarvinSchenkel in #8845)
+- Keep an enabled admin when admins disable or delete each other (by @ashtonian in #8864)
+- Keep the next track playing when a speaker group gets a new leader (by @marcelveldt in #8868)
+- Point Sendspin pairing texts at setting the player up again (by @maximmaxim345 in #8876)
+- Keep track names whole when a dash sits inside brackets (by @OzGav in #8877)
+- Ask password-protected Macs for their AirPlay password instead of a pairing code (by @MarvinSchenkel in #8879)
+- Fix pause being ignored on WiiM while a track loads (by @MarvinSchenkel in #8880)
+- Alexa: ask the skill to start in French instead of only naming it (by @arno0392 in #8881)
+- Use the patched meteorjson fork in place of orjson (by @marcelveldt in #8883)
+
+### 🎨 Frontend Changes
+
+- Use Discover's scroll rows for the marketplace suggestions (by @pierosavi in [#3606](https://github.com/music-assistant/frontend/pull/3606))
+- Share smart playlists with your household, like built-in playlists (by @MarvinSchenkel in [#3607](https://github.com/music-assistant/frontend/pull/3607))
+- Let members add to playlists they can edit (by @VerbalP in [#3615](https://github.com/music-assistant/frontend/pull/3615))
+- Keep a smart playlist's track limit when you edit its rules (by @MarvinSchenkel in [#3612](https://github.com/music-assistant/frontend/pull/3612))
+- Keep a Discover row's filters on its View all page (by @pierosavi in [#3608](https://github.com/music-assistant/frontend/pull/3608))
+- Let the server decide how Play now plays from an item's menu (by @marcelveldt in [#3617](https://github.com/music-assistant/frontend/pull/3617))
+- Keep Play now in a track's menu with the automatic play default (by @marcelveldt in [#3616](https://github.com/music-assistant/frontend/pull/3616))
+- Show info in the menu of a radio station (by @marcelveldt in [#3614](https://github.com/music-assistant/frontend/pull/3614))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>13 changes</summary>
+
+- Use fewer MusicBrainz requests when an album is opened by its MusicBrainz id (by @marcelveldt in #8705)
+- Remove an unused playback hook from the player model (by @marcelveldt in #8857)
+- Keep live audio source sessions in a part of their own in the players controller (by @marcelveldt in #8858)
+- Use one name in the code for a player's own output (by @marcelveldt in #8859)
+- No false 'running out of audio' warning for a Sonos speaker that plays on (by @marcelveldt in #8866)
+- Log where an HLS segment gets stuck on its way to the speaker (by @marcelveldt in #8869)
+- Reach MusicBrainz the same way from every part of the server (by @marcelveldt in #8871)
+- Test that a Sendspin bridged speaker follows a new group leader (by @maximmaxim345 in #8875)
+- Let a manual release choose its base image (by @marcelveldt in #8885)
+- Release candidates from their own rc branch, so stable stays the stable line (by @marcelveldt in #8886)
+- Make 3 seconds the shortest crossfade duration (by @marcelveldt in #8888)
+- Keep audio inputs out of Home Assistant and the player list (by @marcelveldt in #8889)
+- Show Sonos home theater options only on soundbars and the Amp (by @marcelveldt in #8892)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @OzGav, @RyanAtTanagra, @VerbalP, @arno0392, @ashtonian, @marcelveldt, @maximmaxim345, @pierosavi, @ryanmac8, @trudenboy
+
+
 # [2.11.0.dev2026121003] - 10.12.2026
 
 ## 📦 Nightly Release
@@ -152,57 +217,3 @@ _Changes since [2.11.0.dev2026120803](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @Cyanogenbot, @MarvinSchenkel, @marcelveldt, @maximmaxim345, @stvncode, @trudenboy
-
-
-# [2.11.0.dev2026120803] - 08.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026120703](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120703)_
-
-### 🚀 Features and enhancements
-
-- Start an AirPlay group without the speakers that fail to connect (by @kalebakeits in #7970)
-- Local files: work out a missing album artist from the album's own tracks (by @marcelveldt in #8720)
-- Make the shuffle and repeat buttons work on AirPlay screens such as the HomeView (by @marcelveldt in #8747)
-- Cast speakers show the right time after a seek or resume (by @marcelveldt in #8754)
-
-### 🐛 Bugfixes
-
-- Fix AcoustID's minimum match score being saved as 1.0 (by @marcelveldt in #8665)
-- Raumfeld: default a room to FLAC instead of uncompressed WAV (by @Simanias in #8736)
-- Report every replay of a track to its music service (by @marcelveldt in #8741)
-- Keep syncing an Apple Music library when one page keeps timing out (by @MarvinSchenkel in #8746)
-- Show each audiobook once when searching the library (by @MarvinSchenkel in #8748)
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>18 changes</summary>
-
-- Give a browser player's Sendspin controls only to users who may control players (by @marcelveldt in #8510)
-- Give the bookkeeping of open stream requests its own file (by @marcelveldt in #8729)
-- Move the code for live sources on a player into its own file (by @marcelveldt in #8730)
-- Tidy up the streams code and its tests (by @marcelveldt in #8732)
-- Check in one place whether a live source stream is still the one playing (by @marcelveldt in #8733)
-- Tidy up how the server hands raw audio to AirPlay, Sendspin and Snapcast (by @marcelveldt in #8734)
-- Tidy up small repeats in the stream routes (by @marcelveldt in #8735)
-- Stop retrying an unreachable AirPlay speaker without end (by @marcelveldt in #8737)
-- Update FFmpeg to 9.0.3 (by @MarvinSchenkel in #8738)
-- Test the audio format ffmpeg detects on a real file (by @marcelveldt in #8739)
-- Bump `aiosendspin` to 13.0.0 and retune Hue, LIFX and WLED Lights Sync (by @maximmaxim345 in #8740)
-- Make weak streams tests check the real code (by @marcelveldt in #8742)
-- Make two timing-sensitive tests independent of machine load (by @marcelveldt in #8743)
-- Make the WiiM and Sendspin position tests independent of machine load (by @marcelveldt in #8744)
-- Name the half-second burst of a live source once (by @marcelveldt in #8745)
-- Describe how browsers and apps connect in the Sendspin README (by @marcelveldt in #8751)
-- Update airplay-cli to v0.5.24 (by @musicassistant-bot[bot] in #8752)
-- Connect a remote player to Sendspin once its session is signed in (by @marcelveldt in #8755)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @Simanias, @kalebakeits, @marcelveldt, @maximmaxim345
