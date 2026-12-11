@@ -1,3 +1,24 @@
+# [2.11.0.dev2026121103] - 11.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026121101](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121101)_
+
+### 🎨 Frontend Changes
+
+- Keep menus above the player bar (by @marcelveldt in [#3618](https://github.com/music-assistant/frontend/pull/3618))
+
+### 🧰 Maintenance and dependency bumps
+
+- Keep an AirPlay group playing when a stereo pair in it loses a speaker (by @marcelveldt in #8816)
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@marcelveldt
+
+
 # [2.11.0.dev2026121101] - 11.12.2026
 
 ## 📦 Nightly Release
@@ -146,74 +167,3 @@ _Changes since [2.11.0.dev2026120903](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @marcelveldt, @maximmaxim345, @mjcumming, @pierosavi
-
-
-# [2.11.0.dev2026120903] - 09.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026120803](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120803)_
-
-### 🚀 Features and enhancements
-
-- Update Yandex Music Connect (Ynison) provider to v4.4.13: Ynison go-away handling and official-client alignment (by @trudenboy in #7220)
-- Show Bluesound library playback as a Library source (by @Cyanogenbot in #7291)
-- Update Zvuk Music provider to v1.8.12: Reorder playlist tracks (PLAYLIST_TRACKS_MOVE) (by @trudenboy in #8749)
-- Local files: better titles, artists and track numbers for files without tags (by @marcelveldt in #8756)
-- Local files: album and artist from the folder for files without those tags (by @marcelveldt in #8767)
-- Local files: recognise an album without album tags through MusicBrainz (by @marcelveldt in #8777)
-- Local files: a recognised album gets its track titles and artists from MusicBrainz (by @marcelveldt in #8785)
-
-### 🐛 Bugfixes
-
-- Show artist images in the statistics (by @stvncode in #8750)
-- Keep syncing an Apple Music library when a rate limit follows a page that keeps timing out (by @MarvinSchenkel in #8758)
-- Update Yandex Station provider to v1.8.1: skip link-local addresses when selecting Glagol host (by @trudenboy in #8760)
-- Keep a Sendspin speaker that left its group out until the next play (by @maximmaxim345 in #8761)
-- Show the new position on Sendspin displays after a seek in an external source (by @maximmaxim345 in #8762)
-- Clear Sendspin artwork that belongs to another item (by @maximmaxim345 in #8763)
-- Fix missing untrusted code warning when pairing Sendspin devices (by @maximmaxim345 in #8764)
-- Report replays to the music service on speakers that fetch tracks as files (by @marcelveldt in #8766)
-- Keep a Sendspin stereo pair together when one speaker switches groups (by @maximmaxim345 in #8771)
-- Measure radio stations again on every play with Automatic volume normalization (by @marcelveldt in #8778)
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>27 changes</summary>
-
-- Bump yandex-music to 3.2.3 for KION Music (v3.0.13) and Yandex Music (by @trudenboy in #8759)
-- Make your own browser or app player available over remote access (by @marcelveldt in #8769)
-- MusicBrainz: recognise an album by its track list (by @marcelveldt in #8770)
-- Make more clock-based tests independent of machine load (by @marcelveldt in #8776)
-- Explain in the streams README when a crossfade mode change takes effect (by @marcelveldt in #8779)
-- Keep your own browser or app player available after a reconnect (by @marcelveldt in #8781)
-- Bump aioslimproto to 3.6.13 (by @marcelveldt in #8782)
-- Make the Sendspin timer tests independent of machine load (by @marcelveldt in #8783)
-- Keep an AirPlay group playing when one of its speakers stops responding (by @marcelveldt in #8784)
-- Make the native source skip test independent of machine load (by @marcelveldt in #8787)
-- Play the original file from Jellyfin, without a server transcode (by @marcelveldt in #8788)
-- Measure items without a loudness value under Measured loudness (by @marcelveldt in #8789)
-- Correct the players controller README (by @marcelveldt in #8792)
-- Correct the docstrings of the player models (by @marcelveldt in #8794)
-- Make the player scenario texts match their tests (by @marcelveldt in #8795)
-- Correct the docstrings and comments of the players controller (by @marcelveldt in #8797)
-- Tidy up leftovers in the player tests (by @marcelveldt in #8804)
-- Make the volume and idle power off tests independent of machine load (by @marcelveldt in #8805)
-- Make the power and announcement parts of the players README easier to read (by @marcelveldt in #8807)
-- Sort the player scenarios into chapters by topic (by @marcelveldt in #8810)
-- Move the player model's helper functions to a file of their own (by @marcelveldt in #8811)
-- Make the lock ordering part of the players README easier to follow (by @marcelveldt in #8815)
-- Make the player tests check what their names say (by @marcelveldt in #8824)
-- Make the player scenario tests check what their descriptions say (by @marcelveldt in #8825)
-- Make the smart plug scenarios easier to read (by @marcelveldt in #8826)
-- Make the group power-on scenarios easier to read (by @marcelveldt in #8827)
-- Make the pause scenarios easier to read (by @marcelveldt in #8828)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@Cyanogenbot, @MarvinSchenkel, @marcelveldt, @maximmaxim345, @stvncode, @trudenboy
