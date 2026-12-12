@@ -1,3 +1,39 @@
+# [2.11.0.dev2026121203] - 12.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026121103](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121103)_
+
+### 🐛 Bugfixes
+
+- Link album tracks added after the album was matched on MusicBrainz (by @OzGav in #8768)
+- Keep live radio now-playing info up to date on Sonos S1 (by @MarvinSchenkel in #8878)
+- Update Yandex Music provider to v3.8.31: UGC similar artists and ID3v2 seek fixes (by @trudenboy in #8897)
+
+### 🎨 Frontend Changes
+
+- Show the sources of playlist tracks as an optional column (by @marcelveldt in [#3619](https://github.com/music-assistant/frontend/pull/3619))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>5 changes</summary>
+
+- Bring an AirPlay stereo pair back into its group after a short dropout (by @marcelveldt in #8898)
+- Faster seek and skip on AirPlay speakers in a Sendspin group (by @marcelveldt in #8906)
+- Update airplay-cli to v0.5.25 (by @musicassistant-bot[bot] in #8914)
+- Hide the Spotify recently played rows on the home screen by default (by @marcelveldt in #8915)
+- Update the Hue Entertainment library to 0.6.2 (by @marcelveldt in #8916)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @OzGav, @marcelveldt, @trudenboy
+
+
 # [2.11.0.dev2026121103] - 11.12.2026
 
 ## 📦 Nightly Release
@@ -82,88 +118,3 @@ _Changes since [2.11.0.dev2026121003](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @RyanAtTanagra, @VerbalP, @arno0392, @ashtonian, @marcelveldt, @maximmaxim345, @pierosavi, @ryanmac8, @trudenboy
-
-
-# [2.11.0.dev2026121003] - 10.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026120903](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026120903)_
-
-### 🚀 Features and enhancements
-
-- Apply a Discover row's filters when browsing it in full (by @pierosavi in #8780)
-- Local files: complete an album with missing tags through MusicBrainz (by @marcelveldt in #8812)
-- Hide the playback quality setting of Sendspin over Squeezelite (by @MarvinSchenkel in #8833)
-- Update Sendspin over Cast to Sendspin 1.0.0-rc2 (by @maximmaxim345 in #8846)
-
-### 🐛 Bugfixes
-
-- Keep a WiiM that plays over Squeezelite in its sync group (by @MarvinSchenkel in #8772)
-- Play the opening intro and first transition of an AI Radio show (by @MarvinSchenkel in #8773)
-- Skip tracks in a Spotify Connect session on WiiM speakers (by @mjcumming in #8831)
-- Identify more albums on MusicBrainz by their barcode (by @OzGav in #8832)
-- Correct a WiiM start that steps after it was measured, instead of restarting its stream (by @MarvinSchenkel in #8835)
-- Keep Sendspin line-in pitch steady after network stalls (by @maximmaxim345 in #8836)
-- Keep the Sendspin stream running on seeks and skips (by @maximmaxim345 in #8842)
-- Keep Cast speakers in sync on the new Sendspin Cast receiver (by @maximmaxim345 in #8849)
-- Find songs on your other local sources when migrating a playlist (by @marcelveldt in #8865)
-
-### 🎨 Frontend Changes
-
-- Remove sidebar shortcuts to deleted items (by @MarvinSchenkel in [#3611](https://github.com/music-assistant/frontend/pull/3611))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>41 changes</summary>
-
-- Check the chime address and the player access of two player commands (by @marcelveldt in #8790)
-- Keep playlists in your Endless Mix when their service is briefly unavailable (by @marcelveldt in #8791)
-- Bring the player queues README in line with the code (by @marcelveldt in #8793)
-- Bring the demo player provider template up to date (by @marcelveldt in #8796)
-- Keep saved queues longer than 30 days (by @marcelveldt in #8798)
-- Resume a switched-off player only once when auto play is on (by @marcelveldt in #8799)
-- Play each track of a genre only once (by @marcelveldt in #8800)
-- Fix "Play next", "Move to end" and "Remove" on a stopped queue (by @marcelveldt in #8801)
-- Switching shuffle off puts the queue back in its original order (by @marcelveldt in #8802)
-- Show a newly formed speaker group right away instead of after two seconds (by @marcelveldt in #8803)
-- Fix the position of a repeating track on players that play one continuous stream (by @marcelveldt in #8806)
-- Tidy up the player queue tests (by @marcelveldt in #8808)
-- Test that saved queues keep restoring after an upgrade (by @marcelveldt in #8809)
-- Remember "play next" picks and the Smart Fades order after a restart (by @marcelveldt in #8813)
-- Add tests that keep the queue's usage policy guards in place (by @marcelveldt in #8814)
-- Show a clear message when a queue item can no longer be moved or removed (by @marcelveldt in #8817)
-- Split two long player state methods into smaller parts (by @marcelveldt in #8818)
-- Remove unused code from the player models and controller (by @marcelveldt in #8819)
-- Tidy up small parts of the players controller (by @marcelveldt in #8820)
-- Log the full error when a clean-up step of a player fails (by @marcelveldt in #8821)
-- Make the code that starts a queue easier to follow (by @marcelveldt in #8822)
-- Tidy up the player grouping code (by @marcelveldt in #8823)
-- Clearer descriptions of the player queue commands in the API docs (by @marcelveldt in #8837)
-- Tidy up the player queues code (by @marcelveldt in #8838)
-- Write the shared rules of the player queue once (by @marcelveldt in #8839)
-- Tidy up how announcements remember and restore what a player was doing (by @marcelveldt in #8840)
-- Move the queue's handling of ended and lost streams into a file of its own (by @marcelveldt in #8841)
-- Move the sleep timer of the player queue into a file of its own (by @marcelveldt in #8843)
-- Keep the player queue's stream slot rules in one place (by @marcelveldt in #8844)
-- Fix flaky Snapcast play-out test (by @MarvinSchenkel in #8847)
-- Keep the "play next" picks when the Music Quiz gives a queue back (by @marcelveldt in #8850)
-- Open an issue when a provider is ready to move to the community catalog (by @marcelveldt in #8851)
-- Move MSX Bridge, FastMCP Server and Yandex Smart Home to the community catalog (by @marcelveldt in #8852)
-- Let providers declare protocol and bridge capabilities (by @marcelveldt in #8853)
-- Move and restore a queue's content through one shared step (by @marcelveldt in #8854)
-- Tell three doubled player scenarios once (by @marcelveldt in #8856)
-- Make the player lock tests wait for the command instead of a fixed time (by @marcelveldt in #8860)
-- Make the player queue tracker easier to read (by @marcelveldt in #8861)
-- Work out the playing position of the player queue in one place (by @marcelveldt in #8862)
-- Less stutter risk during Local files metadata updates of big artists (by @marcelveldt in #8867)
-- Local files: look up albums in folders named like "Hits Vol. 2" on MusicBrainz (by @marcelveldt in #8870)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @OzGav, @marcelveldt, @maximmaxim345, @mjcumming, @pierosavi
