@@ -1,3 +1,66 @@
+# [2.11.0.dev2026121303] - 13.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026121203](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121203)_
+
+### 🚀 Features and enhancements
+
+- Add missing player information to ListenBrainz scrobble reports (by @Tommatheussen in #8899)
+- Turn Autoplay on by default (by @marcelveldt in #8917)
+- Show fewer recommendation rows on the home screen by default (by @marcelveldt in #8918)
+- Play the tracks you add before the Autoplay tracks (by @marcelveldt in #8929)
+
+### 🐛 Bugfixes
+
+- Guard the Home Assistant username auto-link (by @apophisnow in #7871)
+- Alexa: let alexapy restore the saved Amazon session (by @arno0392 in #8890)
+- Keep an album's details when one of its tracks is refreshed (by @OzGav in #8893)
+- Match a combined artist credit to a track's separate artists (by @ryanmac8 in #8909)
+- Avoid unnecessary Audible license requests when saving progress (by @ProjectProcrastinator in #8923)
+- Prefer a library copy when resuming an audiobook (by @ProjectProcrastinator in #8927)
+- Fix short gaps in Sendspin groups at the start of Spotify playback (by @marcelveldt in #8930)
+- Keep audio flowing at crossfades into Spotify tracks (by @marcelveldt in #8931)
+- Show album and track versions even when one music service fails (by @marcelveldt in #8935)
+- Don't drop AirPlay speakers that are still on the network (by @marcelveldt in #8936)
+- Fix slow artists list with the Album Artist filter (by @marcelveldt in #8937)
+- Start an Endless Mix right away while a music service is rate limited (by @marcelveldt in #8938)
+- Keep library views fast after a big sync or an unclean shutdown (by @marcelveldt in #8939)
+- Fill in the release year for tracks already in your playlists (by @marcelveldt in #8947)
+
+### 🎨 Frontend Changes
+
+- Show Autoplay tracks in their own section below the queue (by @marcelveldt in [#3621](https://github.com/music-assistant/frontend/pull/3621))
+- Show the release year column on narrower screens (by @marcelveldt in [#3623](https://github.com/music-assistant/frontend/pull/3623))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>13 changes</summary>
+
+- Update NetEase Cloud Music provider maintainers (by @duanyudan86 in #8920)
+- Share new Music Assistant playlists with all users by default (by @marcelveldt in #8928)
+- Recognise more doorbell and notification clips as sound effects (by @marcelveldt in #8933)
+- Clearer description for the artist play order setting (by @marcelveldt in #8940)
+- Don't run AirPlay remote control commands as the user who started playback (by @marcelveldt in #8941)
+- Open the Music Assistant app from an iPhone's AirPlay widget (by @marcelveldt in #8943)
+- Fix WiiM showing as paused after stopping Chromecast playback (by @marcelveldt in #8944)
+- Update airplay-cli to v0.5.27 (by @musicassistant-bot[bot] in #8945)
+- Let AirPlay speakers join a playing group sooner (by @marcelveldt in #8949)
+- Don't run background work as the user who triggered it (by @marcelveldt in #8951)
+- Don't run commands from Snapcast, Sonos, Samsung WAM and MPD players as the user who connected them (by @marcelveldt in #8952)
+- Clearer help texts for the power control and play media override settings (by @marcelveldt in #8954)
+- Keep cached artwork for unchanged local files during a full re-read (by @OzGav in #8956)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@OzGav, @ProjectProcrastinator, @Tommatheussen, @apophisnow, @arno0392, @duanyudan86, @marcelveldt, @ryanmac8
+
+
 # [2.11.0.dev2026121203] - 12.12.2026
 
 ## 📦 Nightly Release
@@ -53,68 +116,3 @@ _Changes since [2.11.0.dev2026121101](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @marcelveldt
-
-
-# [2.11.0.dev2026121101] - 11.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026121003](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121003)_
-
-### 🚀 Features and enhancements
-
-- Share smart playlists with your household, like built-in playlists (by @MarvinSchenkel in #8774)
-- Refresh the Plex Discover rows after a library change is synced (by @RyanAtTanagra in #8848)
-- Yandex Music Connect (Ynison): add volume sync and harden WebSocket client (by @trudenboy in #8855)
-- Playing a track keeps the queue only while it is in use (by @marcelveldt in #8884)
-
-### 🐛 Bugfixes
-
-- Drop playlist artwork the built-in provider refuses to serve (by @ryanmac8 in #8775)
-- Fix builtin playlist tracks playing from the wrong Local files source while a share is down (by @MarvinSchenkel in #8845)
-- Keep an enabled admin when admins disable or delete each other (by @ashtonian in #8864)
-- Keep the next track playing when a speaker group gets a new leader (by @marcelveldt in #8868)
-- Point Sendspin pairing texts at setting the player up again (by @maximmaxim345 in #8876)
-- Keep track names whole when a dash sits inside brackets (by @OzGav in #8877)
-- Ask password-protected Macs for their AirPlay password instead of a pairing code (by @MarvinSchenkel in #8879)
-- Fix pause being ignored on WiiM while a track loads (by @MarvinSchenkel in #8880)
-- Alexa: ask the skill to start in French instead of only naming it (by @arno0392 in #8881)
-- Use the patched meteorjson fork in place of orjson (by @marcelveldt in #8883)
-
-### 🎨 Frontend Changes
-
-- Use Discover's scroll rows for the marketplace suggestions (by @pierosavi in [#3606](https://github.com/music-assistant/frontend/pull/3606))
-- Share smart playlists with your household, like built-in playlists (by @MarvinSchenkel in [#3607](https://github.com/music-assistant/frontend/pull/3607))
-- Let members add to playlists they can edit (by @VerbalP in [#3615](https://github.com/music-assistant/frontend/pull/3615))
-- Keep a smart playlist's track limit when you edit its rules (by @MarvinSchenkel in [#3612](https://github.com/music-assistant/frontend/pull/3612))
-- Keep a Discover row's filters on its View all page (by @pierosavi in [#3608](https://github.com/music-assistant/frontend/pull/3608))
-- Let the server decide how Play now plays from an item's menu (by @marcelveldt in [#3617](https://github.com/music-assistant/frontend/pull/3617))
-- Keep Play now in a track's menu with the automatic play default (by @marcelveldt in [#3616](https://github.com/music-assistant/frontend/pull/3616))
-- Show info in the menu of a radio station (by @marcelveldt in [#3614](https://github.com/music-assistant/frontend/pull/3614))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>13 changes</summary>
-
-- Use fewer MusicBrainz requests when an album is opened by its MusicBrainz id (by @marcelveldt in #8705)
-- Remove an unused playback hook from the player model (by @marcelveldt in #8857)
-- Keep live audio source sessions in a part of their own in the players controller (by @marcelveldt in #8858)
-- Use one name in the code for a player's own output (by @marcelveldt in #8859)
-- No false 'running out of audio' warning for a Sonos speaker that plays on (by @marcelveldt in #8866)
-- Log where an HLS segment gets stuck on its way to the speaker (by @marcelveldt in #8869)
-- Reach MusicBrainz the same way from every part of the server (by @marcelveldt in #8871)
-- Test that a Sendspin bridged speaker follows a new group leader (by @maximmaxim345 in #8875)
-- Let a manual release choose its base image (by @marcelveldt in #8885)
-- Release candidates from their own rc branch, so stable stays the stable line (by @marcelveldt in #8886)
-- Make 3 seconds the shortest crossfade duration (by @marcelveldt in #8888)
-- Keep audio inputs out of Home Assistant and the player list (by @marcelveldt in #8889)
-- Show Sonos home theater options only on soundbars and the Amp (by @marcelveldt in #8892)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @OzGav, @RyanAtTanagra, @VerbalP, @arno0392, @ashtonian, @marcelveldt, @maximmaxim345, @pierosavi, @ryanmac8, @trudenboy
