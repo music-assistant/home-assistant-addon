@@ -1,3 +1,66 @@
+# [2.11.0rc8] - 13.12.2026
+
+## 📦 RC Release
+
+_Changes since [2.11.0rc7](https://github.com/music-assistant/server/releases/tag/2.11.0rc7)_
+
+### 🚀 Features and enhancements
+
+- Add missing player information to ListenBrainz scrobble reports (by @Tommatheussen in #8899)
+- Turn Autoplay on by default (by @marcelveldt in #8917)
+- Show fewer recommendation rows on the home screen by default (by @marcelveldt in #8918)
+- Play the tracks you add before the Autoplay tracks (by @marcelveldt in #8929)
+
+### 🐛 Bugfixes
+
+- Guard the Home Assistant username auto-link (by @apophisnow in #7871)
+- Alexa: let alexapy restore the saved Amazon session (by @arno0392 in #8890)
+- Keep an album's details when one of its tracks is refreshed (by @OzGav in #8893)
+- Match a combined artist credit to a track's separate artists (by @ryanmac8 in #8909)
+- Avoid unnecessary Audible license requests when saving progress (by @ProjectProcrastinator in #8923)
+- Prefer a library copy when resuming an audiobook (by @ProjectProcrastinator in #8927)
+- Fix short gaps in Sendspin groups at the start of Spotify playback (by @marcelveldt in #8930)
+- Keep audio flowing at crossfades into Spotify tracks (by @marcelveldt in #8931)
+- Show album and track versions even when one music service fails (by @marcelveldt in #8935)
+- Don't drop AirPlay speakers that are still on the network (by @marcelveldt in #8936)
+- Fix slow artists list with the Album Artist filter (by @marcelveldt in #8937)
+- Start an Endless Mix right away while a music service is rate limited (by @marcelveldt in #8938)
+- Keep library views fast after a big sync or an unclean shutdown (by @marcelveldt in #8939)
+- Fill in the release year for tracks already in your playlists (by @marcelveldt in #8947)
+
+### 🎨 Frontend Changes
+
+- Show Autoplay tracks in their own section below the queue (by @marcelveldt in [#3621](https://github.com/music-assistant/frontend/pull/3621))
+- Show the release year column on narrower screens (by @marcelveldt in [#3623](https://github.com/music-assistant/frontend/pull/3623))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>13 changes</summary>
+
+- Update NetEase Cloud Music provider maintainers (by @duanyudan86 in #8920)
+- Share new Music Assistant playlists with all users by default (by @marcelveldt in #8928)
+- Recognise more doorbell and notification clips as sound effects (by @marcelveldt in #8933)
+- Clearer description for the artist play order setting (by @marcelveldt in #8940)
+- Don't run AirPlay remote control commands as the user who started playback (by @marcelveldt in #8941)
+- Open the Music Assistant app from an iPhone's AirPlay widget (by @marcelveldt in #8943)
+- Fix WiiM showing as paused after stopping Chromecast playback (by @marcelveldt in #8944)
+- Update airplay-cli to v0.5.27 (by @musicassistant-bot[bot] in #8945)
+- Let AirPlay speakers join a playing group sooner (by @marcelveldt in #8949)
+- Don't run background work as the user who triggered it (by @marcelveldt in #8951)
+- Don't run commands from Snapcast, Sonos, Samsung WAM and MPD players as the user who connected them (by @marcelveldt in #8952)
+- Clearer help texts for the power control and play media override settings (by @marcelveldt in #8954)
+- Keep cached artwork for unchanged local files during a full re-read (by @OzGav in #8956)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@OzGav, @ProjectProcrastinator, @Tommatheussen, @apophisnow, @arno0392, @duanyudan86, @marcelveldt, @ryanmac8
+
+
 # [2.11.0rc7] - 12.12.2026
 
 ## 📦 RC Release
@@ -160,97 +223,3 @@ _Changes since [2.11.0rc5](https://github.com/music-assistant/server/releases/ta
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @RyanAtTanagra, @VerbalP, @ashtonian, @marcelveldt, @maximmaxim345, @mjcumming, @pierosavi, @ryanmac8, @trudenboy
-
-
-# [2.11.0rc5] - 09.12.2026
-
-## 📦 RC Release
-
-_Changes since [2.11.0rc4](https://github.com/music-assistant/server/releases/tag/2.11.0rc4)_
-
-### 🚀 Features and enhancements
-
-- Update Yandex Music Connect (Ynison) provider to v4.4.13: Ynison go-away handling and official-client alignment (by @trudenboy in #7220)
-- Show Bluesound library playback as a Library source (by @Cyanogenbot in #7291)
-- Update Zvuk Music provider to v1.8.12: Reorder playlist tracks (PLAYLIST_TRACKS_MOVE) (by @trudenboy in #8749)
-- Local files: better titles, artists and track numbers for files without tags (by @marcelveldt in #8756)
-- Local files: album and artist from the folder for files without those tags (by @marcelveldt in #8767)
-- Local files: recognise an album without album tags through MusicBrainz (by @marcelveldt in #8777)
-- Local files: a recognised album gets its track titles and artists from MusicBrainz (by @marcelveldt in #8785)
-
-### 🐛 Bugfixes
-
-- Show artist images in the statistics (by @stvncode in #8750)
-- Keep syncing an Apple Music library when a rate limit follows a page that keeps timing out (by @MarvinSchenkel in #8758)
-- Update Yandex Station provider to v1.8.1: skip link-local addresses when selecting Glagol host (by @trudenboy in #8760)
-- Keep a Sendspin speaker that left its group out until the next play (by @maximmaxim345 in #8761)
-- Show the new position on Sendspin displays after a seek in an external source (by @maximmaxim345 in #8762)
-- Clear Sendspin artwork that belongs to another item (by @maximmaxim345 in #8763)
-- Fix missing untrusted code warning when pairing Sendspin devices (by @maximmaxim345 in #8764)
-- Report replays to the music service on speakers that fetch tracks as files (by @marcelveldt in #8766)
-- Keep a Sendspin stereo pair together when one speaker switches groups (by @maximmaxim345 in #8771)
-- Measure radio stations again on every play with Automatic volume normalization (by @marcelveldt in #8778)
-
-### 🎨 Frontend Changes
-
-- Show the log levels and Play & queue settings in columns on wide screens (by @OzGav in [#3602](https://github.com/music-assistant/frontend/pull/3602))
-- Name each service in the detail page header on hover and focus (by @stvncode in [#3601](https://github.com/music-assistant/frontend/pull/3601))
-- Show the services in the detail page header as icons only (by @stvncode in [#3599](https://github.com/music-assistant/frontend/pull/3599))
-- Give Speaker sync a clearer, step-by-step look (by @stvncode in [#3600](https://github.com/music-assistant/frontend/pull/3600))
-- Open a service's page from the provider icons in the banner (by @OzGav in [#3311](https://github.com/music-assistant/frontend/pull/3311))
-- Add custom genre image upload and rendering (by @jozefKruszynski in [#2539](https://github.com/music-assistant/frontend/pull/2539))
-- Show each analysis module's progress like a background task (by @stvncode in [#3595](https://github.com/music-assistant/frontend/pull/3595))
-- Fit the failed tracks list on every screen (by @stvncode in [#3594](https://github.com/music-assistant/frontend/pull/3594))
-- Show a music source's stage the same way everywhere (by @stvncode in [#3590](https://github.com/music-assistant/frontend/pull/3590))
-- Rename Transfer queue to Move queue to (by @balloobbot in [#3584](https://github.com/music-assistant/frontend/pull/3584))
-- Let a row of choice buttons fill its setting (by @OzGav in [#3603](https://github.com/music-assistant/frontend/pull/3603))
-- Give the name of a setting the full width of its row (by @OzGav in [#3604](https://github.com/music-assistant/frontend/pull/3604))
-- Centre the status icon and badges in background task rows (by @stvncode in [#3593](https://github.com/music-assistant/frontend/pull/3593))
-- Stop Vuetify painting secondary fills teal (by @stvncode in [#3591](https://github.com/music-assistant/frontend/pull/3591))
-- Make amber and blue pills readable in light mode (by @stvncode in [#3592](https://github.com/music-assistant/frontend/pull/3592))
-- Use the primary blue for pills that showed up teal (by @stvncode in [#3588](https://github.com/music-assistant/frontend/pull/3588))
-- Bring your browser's player back after Sendspin reloads (by @marcelveldt in [#3609](https://github.com/music-assistant/frontend/pull/3609))
-- Wake Bot-MArley's gate on pushes (by @chrisuthe in [#3597](https://github.com/music-assistant/frontend/pull/3597))
-- Bump actions/setup-node from 7.1.0 to 7.2.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3598](https://github.com/music-assistant/frontend/pull/3598))
-- Remove unused InfoHeader and volume slider colour prop (by @stvncode in [#3589](https://github.com/music-assistant/frontend/pull/3589))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>27 changes</summary>
-
-- Bump yandex-music to 3.2.3 for KION Music (v3.0.13) and Yandex Music (by @trudenboy in #8759)
-- Make your own browser or app player available over remote access (by @marcelveldt in #8769)
-- MusicBrainz: recognise an album by its track list (by @marcelveldt in #8770)
-- Make more clock-based tests independent of machine load (by @marcelveldt in #8776)
-- Explain in the streams README when a crossfade mode change takes effect (by @marcelveldt in #8779)
-- Keep your own browser or app player available after a reconnect (by @marcelveldt in #8781)
-- Bump aioslimproto to 3.6.13 (by @marcelveldt in #8782)
-- Make the Sendspin timer tests independent of machine load (by @marcelveldt in #8783)
-- Keep an AirPlay group playing when one of its speakers stops responding (by @marcelveldt in #8784)
-- Make the native source skip test independent of machine load (by @marcelveldt in #8787)
-- Play the original file from Jellyfin, without a server transcode (by @marcelveldt in #8788)
-- Measure items without a loudness value under Measured loudness (by @marcelveldt in #8789)
-- Correct the players controller README (by @marcelveldt in #8792)
-- Correct the docstrings of the player models (by @marcelveldt in #8794)
-- Make the player scenario texts match their tests (by @marcelveldt in #8795)
-- Correct the docstrings and comments of the players controller (by @marcelveldt in #8797)
-- Tidy up leftovers in the player tests (by @marcelveldt in #8804)
-- Make the volume and idle power off tests independent of machine load (by @marcelveldt in #8805)
-- Make the power and announcement parts of the players README easier to read (by @marcelveldt in #8807)
-- Sort the player scenarios into chapters by topic (by @marcelveldt in #8810)
-- Move the player model's helper functions to a file of their own (by @marcelveldt in #8811)
-- Make the lock ordering part of the players README easier to follow (by @marcelveldt in #8815)
-- Make the player tests check what their names say (by @marcelveldt in #8824)
-- Make the player scenario tests check what their descriptions say (by @marcelveldt in #8825)
-- Make the smart plug scenarios easier to read (by @marcelveldt in #8826)
-- Make the group power-on scenarios easier to read (by @marcelveldt in #8827)
-- Make the pause scenarios easier to read (by @marcelveldt in #8828)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@Cyanogenbot, @MarvinSchenkel, @OzGav, @balloobbot, @chrisuthe, @jozefKruszynski, @marcelveldt, @maximmaxim345, @stvncode, @trudenboy
