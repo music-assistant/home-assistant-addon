@@ -1,3 +1,59 @@
+# [2.11.0rc10] - 15.12.2026
+
+## 📦 RC Release
+
+_Changes since [2.11.0rc9](https://github.com/music-assistant/server/releases/tag/2.11.0rc9)_
+
+### 🚀 Features and enhancements
+
+- Update Yandex Music provider to v3.9.1: My Waves and Music Catalog browse hubs (by @trudenboy in #8911)
+
+### 🐛 Bugfixes
+
+- Update Yandex Music Connect (Ynison) provider to v4.6.7: fix repeated wave tracks and reuse Rotor batches (by @trudenboy in #8907)
+- Don't add this server's own AirPlay Receiver as a player while the host's addresses change (by @mariusdkm in #8961)
+- Play every track of an album that is not in your library (by @OzGav in #8993)
+- Fix rejected Airplay mDNS updates on Class B networks (by @BartoszKaszewczuk in #8996)
+- Show the track version in the title sent to speakers (by @marcelveldt in #8997)
+- Count the last track of a queue as played in flow mode (by @MarvinSchenkel in #8999)
+- Keep a playlist in the Endless Mix header while its songs are still coming (by @marcelveldt in #9006)
+- Start a radio station on Sonos without opening it twice (by @marcelveldt in #9007)
+- Fix multi-file audiobooks in Local files showing up more than once (by @marcelveldt in #9008)
+
+### 🎨 Frontend Changes
+
+- Show what's new in the Marketplace details of a community provider (by @marcelveldt in [#3638](https://github.com/music-assistant/frontend/pull/3638))
+- Move music to another player straight from the player list (by @marcelveldt in [#3637](https://github.com/music-assistant/frontend/pull/3637))
+- Offer to move or join the music playing on another player (by @marcelveldt in [#3636](https://github.com/music-assistant/frontend/pull/3636))
+- Reload an outdated tab when a page no longer loads after an update (by @balloobbot in [#3610](https://github.com/music-assistant/frontend/pull/3610))
+- Keep toasts above the player bar on desktop (by @marcelveldt in [#3641](https://github.com/music-assistant/frontend/pull/3641))
+- Show the track version in the queue (by @marcelveldt in [#3635](https://github.com/music-assistant/frontend/pull/3635))
+- Use one rule for who can join a player's group (by @marcelveldt in [#3639](https://github.com/music-assistant/frontend/pull/3639))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>9 changes</summary>
+
+- Bump aiohttp from 3.14.4 to 3.14.5 (by @chemelli74 in #8912)
+- Bump yoto-api from 4.6.0 to 4.6.1 (by @dependabot[bot] in #8967)
+- Bump mashumaro from 3.22 to 3.23 (by @dependabot[bot] in #8968)
+- Bump alexapy from 1.40.0 to 1.40.1 (by @dependabot[bot] in #8969)
+- Bump async-upnp-client from 0.49.0 to 0.49.1 (by @dependabot[bot] in #8970)
+- Pin the remote access library to a fixed commit (by @marcelveldt in #8995)
+- Fix playing on an Apple TV right after Music Assistant starts (by @marcelveldt in #8998)
+- Reduce CPU use during Sendspin group playback (by @maximmaxim345 in #9000)
+- Test that a Sendspin device's buttons are not handled as the user who connected it (by @marcelveldt in #9002)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@BartoszKaszewczuk, @MarvinSchenkel, @OzGav, @balloobbot, @chemelli74, @marcelveldt, @mariusdkm, @maximmaxim345, @trudenboy
+
+
 # [2.11.0rc9] - 14.12.2026
 
 ## 📦 RC Release
@@ -122,43 +178,3 @@ _Changes since [2.11.0rc7](https://github.com/music-assistant/server/releases/ta
 Special thanks to the following contributors who helped with this release:
 
 @OzGav, @ProjectProcrastinator, @Tommatheussen, @apophisnow, @arno0392, @duanyudan86, @marcelveldt, @ryanmac8
-
-
-# [2.11.0rc7] - 12.12.2026
-
-## 📦 RC Release
-
-_Changes since [2.11.0rc6](https://github.com/music-assistant/server/releases/tag/2.11.0rc6)_
-
-### 🐛 Bugfixes
-
-- Link album tracks added after the album was matched on MusicBrainz (by @OzGav in #8768)
-- Keep live radio now-playing info up to date on Sonos S1 (by @MarvinSchenkel in #8878)
-- Alexa: ask the skill to start in French instead of only naming it (by @arno0392 in #8881)
-- Update Yandex Music provider to v3.8.31: UGC similar artists and ID3v2 seek fixes (by @trudenboy in #8897)
-
-### 🎨 Frontend Changes
-
-- Keep menus above the player bar (by @marcelveldt in [#3618](https://github.com/music-assistant/frontend/pull/3618))
-- Show the sources of playlist tracks as an optional column (by @marcelveldt in [#3619](https://github.com/music-assistant/frontend/pull/3619))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>7 changes</summary>
-
-- Keep an AirPlay group playing when a stereo pair in it loses a speaker (by @marcelveldt in #8816)
-- Show Sonos home theater options only on soundbars and the Amp (by @marcelveldt in #8892)
-- Bring an AirPlay stereo pair back into its group after a short dropout (by @marcelveldt in #8898)
-- Faster seek and skip on AirPlay speakers in a Sendspin group (by @marcelveldt in #8906)
-- Update airplay-cli to v0.5.25 (by @musicassistant-bot[bot] in #8914)
-- Hide the Spotify recently played rows on the home screen by default (by @marcelveldt in #8915)
-- Update the Hue Entertainment library to 0.6.2 (by @marcelveldt in #8916)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @OzGav, @arno0392, @marcelveldt, @trudenboy
