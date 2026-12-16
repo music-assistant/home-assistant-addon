@@ -1,3 +1,26 @@
+# [2.11.0rc12] - 16.12.2026
+
+## 📦 RC Release
+
+_Changes since [2.11.0rc11](https://github.com/music-assistant/server/releases/tag/2.11.0rc11)_
+
+### 🐛 Bugfixes
+
+- Fix "(Unknown Album)" in Open Subsonic track titles (by @MarvinSchenkel in #9051)
+
+### 🧰 Maintenance and dependency bumps
+
+- Read the provider proxy's token refusals by their reason code (by @marcelveldt in #9030)
+- Keep a speaker that leaves a fixed group out until the group plays again (by @marcelveldt in #9050)
+- Bump stages for various providers (by @MarvinSchenkel in #9052)
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @marcelveldt
+
+
 # [2.11.0rc11] - 16.12.2026
 
 ## 📦 RC Release
@@ -127,66 +150,3 @@ _Changes since [2.11.0rc9](https://github.com/music-assistant/server/releases/ta
 Special thanks to the following contributors who helped with this release:
 
 @BartoszKaszewczuk, @MarvinSchenkel, @OzGav, @balloobbot, @chemelli74, @marcelveldt, @mariusdkm, @maximmaxim345, @trudenboy
-
-
-# [2.11.0rc9] - 14.12.2026
-
-## 📦 RC Release
-
-_Changes since [2.11.0rc8](https://github.com/music-assistant/server/releases/tag/2.11.0rc8)_
-
-### 🚀 Features and enhancements
-
-- Leave bootlegs and other unfindable releases out of the artist discography (by @marcelveldt in #8965)
-- Show discography releases you opened before as available (by @marcelveldt in #8966)
-- Show discography releases that are on your music services as available (by @marcelveldt in #8975)
-- Show the release notes of a community provider update (by @marcelveldt in #8990)
-
-### 🐛 Bugfixes
-
-- Transferring an empty queue no longer clears the other player's queue (by @marcelveldt in #8948)
-- Show a speaker in a Google Cast group as playing while the group plays (by @marcelveldt in #8953)
-- Refresh item downloads the feed of an RSS podcast again (by @balloobbot in #8962)
-- Show new podcast episodes right after a refresh or library sync (by @marcelveldt in #8979)
-- Keep AirPlay groups in sync after resume when a speaker has a sync adjust (by @marcelveldt in #8983)
-- Fix Sonos restarting a repeating track after a seek or resume with crossfade on (by @marcelveldt in #8988)
-- Sleep timer stops at the end of the track without playing the next one (by @marcelveldt in #8989)
-
-### 🎨 Frontend Changes
-
-- Show what's new in a community provider update (by @marcelveldt in [#3633](https://github.com/music-assistant/frontend/pull/3633))
-- Show the player name when nothing is playing (by @marcelveldt in [#3632](https://github.com/music-assistant/frontend/pull/3632))
-- Option to show grouped players in the player list (by @marcelveldt in [#3626](https://github.com/music-assistant/frontend/pull/3626))
-- Hidden players are no longer offered in the group controls (by @marcelveldt in [#3627](https://github.com/music-assistant/frontend/pull/3627))
-- Ask before a browser becomes a player (by @marcelveldt in [#3625](https://github.com/music-assistant/frontend/pull/3625))
-- Refresh the podcast episode list on the refresh button (by @marcelveldt in [#3629](https://github.com/music-assistant/frontend/pull/3629))
-- Hide grouped players by default (by @marcelveldt in [#3634](https://github.com/music-assistant/frontend/pull/3634))
-- Clearer and corrected settings texts (by @marcelveldt in [#3630](https://github.com/music-assistant/frontend/pull/3630))
-- Show settings that can't be changed as fixed values (by @marcelveldt in [#3624](https://github.com/music-assistant/frontend/pull/3624))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>13 changes</summary>
-
-- Shorter garbage collection pauses on slow hosts (by @marcelveldt in #8957)
-- Fix WiiM volume jumping back when it plays over Squeezelite (by @marcelveldt in #8959)
-- Update airplay-cli to v0.5.29 (by @musicassistant-bot[bot] in #8960)
-- Use one shared check for which output handles a player's volume (by @marcelveldt in #8963)
-- Add a second maintainer for Jellyfin (by @marcelveldt in #8964)
-- Grey out track by track again on Samsung WAM speakers (by @marcelveldt in #8971)
-- Fix the documentation link of five providers (by @marcelveldt in #8974)
-- Mark Audible as unmaintained (by @marcelveldt in #8976)
-- Fix WiiM volume going up a step when AirPlay starts (by @marcelveldt in #8977)
-- Keep an issue that lists the unmaintained providers and when they move (by @marcelveldt in #8978)
-- Clearer and corrected setting help texts (by @marcelveldt in #8980)
-- Ask the provider only once when refreshing an item (by @marcelveldt in #8984)
-- Say when the Home Assistant plugin is not connected at a Home Assistant sign-in (by @marcelveldt in #8987)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@balloobbot, @marcelveldt
