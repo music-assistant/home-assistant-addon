@@ -1,3 +1,10 @@
+# [2.11.0rc13] - 16.12.2026
+
+## 📦 RC Release
+
+_Changes since [2.11.0rc12](https://github.com/music-assistant/server/releases/tag/2.11.0rc12)_
+
+
 # [2.11.0rc12] - 16.12.2026
 
 ## 📦 RC Release
@@ -94,59 +101,3 @@ _Changes since [2.11.0rc10](https://github.com/music-assistant/server/releases/t
 Special thanks to the following contributors who helped with this release:
 
 @ALERTua, @MarvinSchenkel, @anatosun, @balloobbot, @kieranhogg, @marcelveldt, @mariusdkm, @maximmaxim345, @mnestrud, @stvncode, @trudenboy
-
-
-# [2.11.0rc10] - 15.12.2026
-
-## 📦 RC Release
-
-_Changes since [2.11.0rc9](https://github.com/music-assistant/server/releases/tag/2.11.0rc9)_
-
-### 🚀 Features and enhancements
-
-- Update Yandex Music provider to v3.9.1: My Waves and Music Catalog browse hubs (by @trudenboy in #8911)
-
-### 🐛 Bugfixes
-
-- Update Yandex Music Connect (Ynison) provider to v4.6.7: fix repeated wave tracks and reuse Rotor batches (by @trudenboy in #8907)
-- Don't add this server's own AirPlay Receiver as a player while the host's addresses change (by @mariusdkm in #8961)
-- Play every track of an album that is not in your library (by @OzGav in #8993)
-- Fix rejected Airplay mDNS updates on Class B networks (by @BartoszKaszewczuk in #8996)
-- Show the track version in the title sent to speakers (by @marcelveldt in #8997)
-- Count the last track of a queue as played in flow mode (by @MarvinSchenkel in #8999)
-- Keep a playlist in the Endless Mix header while its songs are still coming (by @marcelveldt in #9006)
-- Start a radio station on Sonos without opening it twice (by @marcelveldt in #9007)
-- Fix multi-file audiobooks in Local files showing up more than once (by @marcelveldt in #9008)
-
-### 🎨 Frontend Changes
-
-- Show what's new in the Marketplace details of a community provider (by @marcelveldt in [#3638](https://github.com/music-assistant/frontend/pull/3638))
-- Move music to another player straight from the player list (by @marcelveldt in [#3637](https://github.com/music-assistant/frontend/pull/3637))
-- Offer to move or join the music playing on another player (by @marcelveldt in [#3636](https://github.com/music-assistant/frontend/pull/3636))
-- Reload an outdated tab when a page no longer loads after an update (by @balloobbot in [#3610](https://github.com/music-assistant/frontend/pull/3610))
-- Keep toasts above the player bar on desktop (by @marcelveldt in [#3641](https://github.com/music-assistant/frontend/pull/3641))
-- Show the track version in the queue (by @marcelveldt in [#3635](https://github.com/music-assistant/frontend/pull/3635))
-- Use one rule for who can join a player's group (by @marcelveldt in [#3639](https://github.com/music-assistant/frontend/pull/3639))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>9 changes</summary>
-
-- Bump aiohttp from 3.14.4 to 3.14.5 (by @chemelli74 in #8912)
-- Bump yoto-api from 4.6.0 to 4.6.1 (by @dependabot[bot] in #8967)
-- Bump mashumaro from 3.22 to 3.23 (by @dependabot[bot] in #8968)
-- Bump alexapy from 1.40.0 to 1.40.1 (by @dependabot[bot] in #8969)
-- Bump async-upnp-client from 0.49.0 to 0.49.1 (by @dependabot[bot] in #8970)
-- Pin the remote access library to a fixed commit (by @marcelveldt in #8995)
-- Fix playing on an Apple TV right after Music Assistant starts (by @marcelveldt in #8998)
-- Reduce CPU use during Sendspin group playback (by @maximmaxim345 in #9000)
-- Test that a Sendspin device's buttons are not handled as the user who connected it (by @marcelveldt in #9002)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@BartoszKaszewczuk, @MarvinSchenkel, @OzGav, @balloobbot, @chemelli74, @marcelveldt, @mariusdkm, @maximmaxim345, @trudenboy
