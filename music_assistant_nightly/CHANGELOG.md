@@ -1,3 +1,49 @@
+# [2.12.0.dev2026121703] - 17.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.11.0.dev2026121614](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121614)_
+
+### 🚀 Features and enhancements
+
+- Local files: look up albums in disc folders (CD1, CD2) on MusicBrainz (by @marcelveldt in #8887)
+- Keep a playlist you add to an Endless Mix more than once coming back (by @marcelveldt in #9061)
+
+### 🐛 Bugfixes
+
+- Fix "(Unknown Album)" in Open Subsonic track titles (by @MarvinSchenkel in #9051)
+- Start multipart audiobooks with many chapters faster (by @marcelveldt in #9056)
+- Fix ListenBrainz scrobbler not loading when the Base URL includes the API path (by @marcelveldt in #9057)
+- Clean up community providers that are now built into Music Assistant (by @marcelveldt in #9060)
+- Resume multipart audiobooks faster (by @marcelveldt in #9062)
+
+### 🎨 Frontend Changes
+
+- Keep the music playing without asking when a playing speaker leaves its group (by @marcelveldt in [#3666](https://github.com/music-assistant/frontend/pull/3666))
+- Switch to the remaining speaker at once when you take the selected one out of its group (by @marcelveldt in [#3663](https://github.com/music-assistant/frontend/pull/3663))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>7 changes</summary>
+
+- Read the base image version from the Dockerfile in tests and releases (by @marcelveldt in #8910)
+- Install Debian updates in the base image and never overwrite a base image version (by @marcelveldt in #8972)
+- Keep songs found by their MusicBrainz recording id, as albums already are (by @marcelveldt in #9040)
+- Keep a speaker that leaves a fixed group out until the group plays again (by @marcelveldt in #9050)
+- Bump stages for various providers (by @MarvinSchenkel in #9052)
+- Pull BuildKit from a Docker Hub mirror in image builds (by @marcelveldt in #9055)
+- Look up a queue's player in one place in the queue controller (by @marcelveldt in #9063)
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @marcelveldt
+
+
 # [2.11.0.dev2026121614] - 16.12.2026
 
 ## 📦 Nightly Release
@@ -85,43 +131,3 @@ _Changes since [2.11.0.dev2026121515](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @ALERTua, @balloobbot, @marcelveldt, @mnestrud, @stvncode
-
-
-# [2.11.0.dev2026121515] - 15.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026121503](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121503)_
-
-### 🐛 Bugfixes
-
-- Play Apple Music library songs whose catalog version was replaced (by @MarvinSchenkel in #8904)
-- Fix live rewind for stations with different service IDs (by @kieranhogg in #9003)
-- Fix AI DJ breaks airing too often after the queue changes (by @MarvinSchenkel in #9014)
-- Remove the empty Plex Connect divider label from the translation source (by @anatosun in #9015)
-
-### 🎨 Frontend Changes
-
-- Stop the Music Quiz setup summary values competing with the Change buttons (by @stvncode in [#3649](https://github.com/music-assistant/frontend/pull/3649))
-- Remove the rank numbers from an artist's top tracks (by @stvncode in [#3648](https://github.com/music-assistant/frontend/pull/3648))
-- Show the queue's sources as a compact header row instead of pills (by @stvncode in [#3640](https://github.com/music-assistant/frontend/pull/3640))
-- Open the buffered queue item info on tap (by @MarvinSchenkel in [#3645](https://github.com/music-assistant/frontend/pull/3645))
-- Add a noteworthy-change label for the release blog post (by @MarvinSchenkel in [#3646](https://github.com/music-assistant/frontend/pull/3646))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>4 changes</summary>
-
-- Bump actions/checkout from 7.0.0 to 7.0.1 (by @dependabot[bot] in #9001)
-- Show the formats a DLNA speaker supports in the logs and diagnostics (by @marcelveldt in #9005)
-- Bump ya-passport-auth to 2.2.1 and drop [ma] extra across Yandex providers (by @trudenboy in #9012)
-- Add a noteworthy-change label for the release blog post (by @MarvinSchenkel in #9013)
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @anatosun, @kieranhogg, @marcelveldt, @stvncode, @trudenboy
