@@ -1,30 +1,40 @@
+# network rules are only enforced when the profile declares an abi
+abi <abi/3.0>,
+
 profile music_assistant_addon flags=(attach_disconnected,mediate_deleted) {
   capability,
   file,
   signal,
-  network udp,
-  network tcp,
-  network dgram,
-  network stream,
-  network seqpacket,
-  network inet,
-  network inet6,
-  network netlink raw,
-  network unix dgram,
+  network,
 
-  capability setgid,
-  capability setuid,
+  # Docker's default profile does not apply next to this one, so its bans are repeated here
+  deny network ax25,
+  deny network ipx,
+  deny network appletalk,
+  deny network netrom,
+  deny network rose,
+  deny network econet,
+  deny network atmsvc,
+  deny network irda,
+  deny network wanpipe,
+  deny network isdn,
+  deny network caif,
+  deny network alg,
+  deny network vsock,
 
-  /dev/* mrwkl,
-  /dev/snd/ rw,
-  /dev/snd/** rw,
-  /tmp/** mrkwl,
+  deny /proc/* w,
+  deny /proc/{[^1-9/],[^1-9/][^0-9/],[^1-9s/][^0-9y/][^0-9s/],[^1-9/][^0-9/][^0-9/][^0-9/]*}/** w,
+  deny /proc/sys/[^k]** w,
+  deny /proc/sys/kernel/{?,??,[^s][^h][^m]**} w,
+  deny /proc/sysrq-trigger rwklx,
+  deny /proc/kcore rwklx,
 
-  # Data access
-  /data/** rw,
-  /media/** rw,
-
-  # docker daemon confinement requires explict allow rule for signal
-  signal (receive) set=(kill,term) peer=/usr/bin/docker,
-
+  deny /sys/[^f]*/** wklx,
+  deny /sys/f[^s]*/** wklx,
+  deny /sys/fs/[^c]*/** wklx,
+  deny /sys/fs/c[^g]*/** wklx,
+  deny /sys/fs/cg[^r]*/** wklx,
+  deny /sys/firmware/** rwklx,
+  deny /sys/devices/virtual/powercap/** rwklx,
+  deny /sys/kernel/security/** rwklx,
 }
