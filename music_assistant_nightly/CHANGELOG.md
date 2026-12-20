@@ -1,3 +1,42 @@
+# [2.12.0.dev2026122003] - 20.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.12.0.dev2026121903](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026121903)_
+
+### 🚀 Features and enhancements
+
+- BookOrbit: support optional API key authentication (by @justinwoodland in [#9082](https://github.com/music-assistant/server/pull/9082))
+- Show Speaker A/B and other receiver settings for MusicCast receivers (by @fmunkes in [#9166](https://github.com/music-assistant/server/pull/9166))
+- Show the audio input format and Surround AI of MusicCast receivers (by @fmunkes in [#9167](https://github.com/music-assistant/server/pull/9167))
+
+### 🐛 Bugfixes
+
+- Deezer: create playlists as private (by @jdaberkow in [#9168](https://github.com/music-assistant/server/pull/9168))
+- Fix some Sounds episode numbering bugs (by @kieranhogg in [#9171](https://github.com/music-assistant/server/pull/9171))
+- Play the playlists of a MusicMe library account (by @JulienDeveaux in [#9183](https://github.com/music-assistant/server/pull/9183))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>6 changes</summary>
+
+- Rebuild the base images every week when Python or Debian has updates (by @marcelveldt in [#8973](https://github.com/music-assistant/server/pull/8973))
+- Give every queue an id of its own (by @marcelveldt in [#9159](https://github.com/music-assistant/server/pull/9159))
+- Start a track added to a cleared queue from its beginning (by @marcelveldt in [#9173](https://github.com/music-assistant/server/pull/9173))
+- Music Quiz: restore the venue's own music on the venue's player (by @marcelveldt in [#9174](https://github.com/music-assistant/server/pull/9174))
+- Snapcast: play a queue with the settings of the speaker that plays it (by @marcelveldt in [#9175](https://github.com/music-assistant/server/pull/9175))
+- Play commands stay on the speaker they were sent to (by @marcelveldt in [#9176](https://github.com/music-assistant/server/pull/9176))
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@JulienDeveaux, @fmunkes, @jdaberkow, @justinwoodland, @kieranhogg, @marcelveldt
+
+
 # [2.12.0.dev2026121903] - 19.12.2026
 
 ## 📦 Nightly Release
@@ -156,49 +195,3 @@ _Changes since [2.12.0.dev2026121703](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @dmoo500, @jdaberkow, @jozefKruszynski, @marcelveldt, @mtthwsar, @stvncode, @trudenboy
-
-
-# [2.12.0.dev2026121703] - 17.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.11.0.dev2026121614](https://github.com/music-assistant/server/releases/tag/2.11.0.dev2026121614)_
-
-### 🚀 Features and enhancements
-
-- Local files: look up albums in disc folders (CD1, CD2) on MusicBrainz (by @marcelveldt in [#8887](https://github.com/music-assistant/server/pull/8887))
-- Keep a playlist you add to an Endless Mix more than once coming back (by @marcelveldt in [#9061](https://github.com/music-assistant/server/pull/9061))
-
-### 🐛 Bugfixes
-
-- Fix "(Unknown Album)" in Open Subsonic track titles (by @MarvinSchenkel in [#9051](https://github.com/music-assistant/server/pull/9051))
-- Start multipart audiobooks with many chapters faster (by @marcelveldt in [#9056](https://github.com/music-assistant/server/pull/9056))
-- Fix ListenBrainz scrobbler not loading when the Base URL includes the API path (by @marcelveldt in [#9057](https://github.com/music-assistant/server/pull/9057))
-- Clean up community providers that are now built into Music Assistant (by @marcelveldt in [#9060](https://github.com/music-assistant/server/pull/9060))
-- Resume multipart audiobooks faster (by @marcelveldt in [#9062](https://github.com/music-assistant/server/pull/9062))
-
-### 🎨 Frontend Changes
-
-- Keep the music playing without asking when a playing speaker leaves its group (by @marcelveldt in [#3666](https://github.com/music-assistant/frontend/pull/3666))
-- Switch to the remaining speaker at once when you take the selected one out of its group (by @marcelveldt in [#3663](https://github.com/music-assistant/frontend/pull/3663))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>7 changes</summary>
-
-- Read the base image version from the Dockerfile in tests and releases (by @marcelveldt in [#8910](https://github.com/music-assistant/server/pull/8910))
-- Install Debian updates in the base image and never overwrite a base image version (by @marcelveldt in [#8972](https://github.com/music-assistant/server/pull/8972))
-- Keep songs found by their MusicBrainz recording id, as albums already are (by @marcelveldt in [#9040](https://github.com/music-assistant/server/pull/9040))
-- Keep a speaker that leaves a fixed group out until the group plays again (by @marcelveldt in [#9050](https://github.com/music-assistant/server/pull/9050))
-- Bump stages for various providers (by @MarvinSchenkel in [#9052](https://github.com/music-assistant/server/pull/9052))
-- Pull BuildKit from a Docker Hub mirror in image builds (by @marcelveldt in [#9055](https://github.com/music-assistant/server/pull/9055))
-- Look up a queue's player in one place in the queue controller (by @marcelveldt in [#9063](https://github.com/music-assistant/server/pull/9063))
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @marcelveldt
