@@ -1,3 +1,45 @@
+# [2.12.0.dev2026122103] - 21.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.12.0.dev2026122003](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122003)_
+
+### 🚀 Features and enhancements
+
+- Keep syncing Spotify playlists when the shared app is rate limited (by @OzGav in [#9182](https://github.com/music-assistant/server/pull/9182))
+- Keep a group together when its leader is unchecked in the member list (by @marcelveldt in [#9186](https://github.com/music-assistant/server/pull/9186))
+- Mark DRM protected SoundCloud tracks unavailable (by @robsonke in [#9192](https://github.com/music-assistant/server/pull/9192))
+
+### 🐛 Bugfixes
+
+- Fix the fanart.tv personal API key being ignored (by @OzGav in [#9184](https://github.com/music-assistant/server/pull/9184))
+- Offer the tuner as the input a MusicCast zone switches to (by @fmunkes in [#9189](https://github.com/music-assistant/server/pull/9189))
+- Free AmpliPi sources held by idle rooms when another room needs one (by @mcaulifn in [#9198](https://github.com/music-assistant/server/pull/9198))
+
+### 🎨 Frontend Changes
+
+- Properly categorize wma lossless codec and source quality priority (by @afeldman1 in [#3692](https://github.com/music-assistant/frontend/pull/3692))
+- Migrate Remote Access settings to shadcn-vue (by @dmoo500 in [#3690](https://github.com/music-assistant/frontend/pull/3690))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>4 changes</summary>
+
+- Moving music to another speaker moves the queue itself (by @marcelveldt in [#9180](https://github.com/music-assistant/server/pull/9180))
+- Selecting another speaker's queue as a source moves the music over (by @marcelveldt in [#9185](https://github.com/music-assistant/server/pull/9185))
+- Add tests for the MusicCast player provider (by @fmunkes in [#9190](https://github.com/music-assistant/server/pull/9190))
+- ⬆️ Update base image to 1.7.5 (by @musicassistant-bot[bot] in [#9200](https://github.com/music-assistant/server/pull/9200))
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@OzGav, @afeldman1, @dmoo500, @fmunkes, @marcelveldt, @mcaulifn, @robsonke
+
+
 # [2.12.0.dev2026122003] - 20.12.2026
 
 ## 📦 Nightly Release
@@ -118,80 +160,3 @@ _Changes since [2.12.0.dev2026121803](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @JulienDeveaux, @MarvinSchenkel, @MizterB, @Simanias, @dmoo500, @jozefKruszynski, @marcelveldt, @meiser79, @stvncode
-
-
-# [2.12.0.dev2026121803] - 18.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.12.0.dev2026121703](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026121703)_
-
-### 🚀 Features and enhancements
-
-- Support MilkDrop on cast dashboards and add per-user dashboard preferences (by @jozefKruszynski in [#5928](https://github.com/music-assistant/server/pull/5928))
-- Show the titles of a live source on a player that shows stream titles (by @mtthwsar in [#8913](https://github.com/music-assistant/server/pull/8913))
-- Read Local files audiobooks split into CD or Disc folders as one book (by @marcelveldt in [#9029](https://github.com/music-assistant/server/pull/9029))
-- Deezer: fetch an artist's releases 100 per request (by @jdaberkow in [#9077](https://github.com/music-assistant/server/pull/9077))
-- Use one volume level for a whole album, also without album ReplayGain tags (by @marcelveldt in [#9078](https://github.com/music-assistant/server/pull/9078))
-- Local files: name files without tags by their sound with AcoustID (by @marcelveldt in [#9105](https://github.com/music-assistant/server/pull/9105))
-
-### 🐛 Bugfixes
-
-- Update Zvuk Music provider to v1.8.17: ServicePipe HTTP 418 fix and debug logging (by @trudenboy in [#9039](https://github.com/music-assistant/server/pull/9039))
-- Restore the player volume after an announcement when the Spotify Connect session has ended (by @MarvinSchenkel in [#9068](https://github.com/music-assistant/server/pull/9068))
-- Let speakers that reconnect quickly rejoin a playing sync group (by @MarvinSchenkel in [#9070](https://github.com/music-assistant/server/pull/9070))
-- Start AirPlay on an Edifier at its own volume instead of its last AirPlay level (by @marcelveldt in [#9072](https://github.com/music-assistant/server/pull/9072))
-- Keep valid configuration choices working with stricter API validation (by @MarvinSchenkel in [#9080](https://github.com/music-assistant/server/pull/9080))
-- Keep live and other versions apart when merging tracks of one recording (by @MarvinSchenkel in [#9084](https://github.com/music-assistant/server/pull/9084))
-- Fix static on Squeezelite players playing uncompressed audio (by @marcelveldt in [#9089](https://github.com/music-assistant/server/pull/9089))
-- Fix HomePods stuck on playing after an iPhone stops AirPlaying to them (by @marcelveldt in [#9097](https://github.com/music-assistant/server/pull/9097))
-- Stop AcoustID from giving live and acoustic files the studio recording (by @marcelveldt in [#9098](https://github.com/music-assistant/server/pull/9098))
-- Play 24-bit on AirPlay speakers in a Sendspin group (by @marcelveldt in [#9103](https://github.com/music-assistant/server/pull/9103))
-- Fix Sonos speakers dropping out of a group with Sendspin or AirPlay speakers (by @marcelveldt in [#9106](https://github.com/music-assistant/server/pull/9106))
-- Fix playing to a group with an Arylic or other older LinkPlay speaker (by @marcelveldt in [#9110](https://github.com/music-assistant/server/pull/9110))
-- Fix Bluesound players not playing with the default playback quality (by @marcelveldt in [#9112](https://github.com/music-assistant/server/pull/9112))
-- Fix beeps at track changes on Sonos S1 speakers (by @marcelveldt in [#9115](https://github.com/music-assistant/server/pull/9115))
-
-### 🎨 Frontend Changes
-
-- Show MilkDrop on cast dashboards and configure dashboards in your profile (by @jozefKruszynski in [#2617](https://github.com/music-assistant/frontend/pull/2617))
-- Mark hidden players in the Players settings and hide or show them from the menu (by @marcelveldt in [#3672](https://github.com/music-assistant/frontend/pull/3672))
-- Stop logging a remote mode timeout after the service worker answered (by @MarvinSchenkel in [#3674](https://github.com/music-assistant/frontend/pull/3674))
-- Stop showing Reconnecting on a normal load from the Home Assistant sidebar (by @MarvinSchenkel in [#3673](https://github.com/music-assistant/frontend/pull/3673))
-- Centre the playing icon in the audiobook chapter list (by @stvncode in [#3675](https://github.com/music-assistant/frontend/pull/3675))
-- Use lucide icons in player and queue menus (by @dmoo500 in [#3667](https://github.com/music-assistant/frontend/pull/3667))
-- Share the slide dots of the catalog top pick (by @stvncode in [#3676](https://github.com/music-assistant/frontend/pull/3676))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>20 changes</summary>
-
-- Remove deleted texts from Lokalise on upload (by @marcelveldt in [#8986](https://github.com/music-assistant/server/pull/8986))
-- Look up a queue's player in one place in the players and streams controllers (by @marcelveldt in [#9065](https://github.com/music-assistant/server/pull/9065))
-- Look up a queue's player in one place in the providers (by @marcelveldt in [#9066](https://github.com/music-assistant/server/pull/9066))
-- Open a live source the same way on every stream route (by @marcelveldt in [#9074](https://github.com/music-assistant/server/pull/9074))
-- Fix dead links in the add-on release notes and link the release blog (by @marcelveldt in [#9075](https://github.com/music-assistant/server/pull/9075))
-- Add a test mode that finds places where a queue's id is used as its player's (by @marcelveldt in [#9076](https://github.com/music-assistant/server/pull/9076))
-- Speed up Smart Fades beat postprocessing (by @MarvinSchenkel in [#9081](https://github.com/music-assistant/server/pull/9081))
-- Resolve a queue named by its player's id in every API command (by @marcelveldt in [#9083](https://github.com/music-assistant/server/pull/9083))
-- Name each queue by its player in what the API sends a client (by @marcelveldt in [#9086](https://github.com/music-assistant/server/pull/9086))
-- Let a queue have an id of its own, behind a switch that stays off (by @marcelveldt in [#9087](https://github.com/music-assistant/server/pull/9087))
-- Update airplay-cli to v0.5.30 (by @musicassistant-bot[bot] in [#9090](https://github.com/music-assistant/server/pull/9090))
-- Let Plex Connect, Snapcast and AI Radio follow a queue with an id of its own (by @marcelveldt in [#9100](https://github.com/music-assistant/server/pull/9100))
-- Log why a Spotify track gave no audio (by @marcelveldt in [#9101](https://github.com/music-assistant/server/pull/9101))
-- Show the Spotify Connect engines in the diagnostics report (by @marcelveldt in [#9102](https://github.com/music-assistant/server/pull/9102))
-- Analyse local files without a known artist first in the nightly analysis (by @marcelveldt in [#9104](https://github.com/music-assistant/server/pull/9104))
-- Ask to pair Spotify again when Spotify refused the stored login (by @marcelveldt in [#9107](https://github.com/music-assistant/server/pull/9107))
-- Send the Content-Type parameters of a stream once (by @marcelveldt in [#9109](https://github.com/music-assistant/server/pull/9109))
-- Complete the docs for queues with an id of their own (by @marcelveldt in [#9111](https://github.com/music-assistant/server/pull/9111))
-- Keep Sonos speakers without AirPlay in a group that plays over a Sendspin bridge (by @marcelveldt in [#9114](https://github.com/music-assistant/server/pull/9114))
-- Make the queue id test mode fail on a queue lookup by a player id (by @marcelveldt in [#9119](https://github.com/music-assistant/server/pull/9119))
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @dmoo500, @jdaberkow, @jozefKruszynski, @marcelveldt, @mtthwsar, @stvncode, @trudenboy
