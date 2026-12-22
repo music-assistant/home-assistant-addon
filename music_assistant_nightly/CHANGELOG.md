@@ -1,3 +1,69 @@
+# [2.12.0.dev2026122203] - 22.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.12.0.dev2026122112](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122112)_
+
+### 🚀 Features and enhancements
+
+- Turn the DSP input and output gains into Gain filters (by @maximmaxim345 in [#8349](https://github.com/music-assistant/server/pull/8349))
+- Add a Safety Limiter to every DSP config by default (by @maximmaxim345 in [#8350](https://github.com/music-assistant/server/pull/8350))
+- Restart playback once for DSP changes made during a restart (by @maximmaxim345 in [#8351](https://github.com/music-assistant/server/pull/8351))
+- Play DSP changes without restarting the stream (by @maximmaxim345 in [#8352](https://github.com/music-assistant/server/pull/8352))
+- Play DSP changes on Sendspin without restarting the group (by @maximmaxim345 in [#8353](https://github.com/music-assistant/server/pull/8353))
+- Tell clients when a DSP change is heard (by @maximmaxim345 in [#8354](https://github.com/music-assistant/server/pull/8354))
+- Add a DSP Loudness filter that follows the player's volume (by @maximmaxim345 in [#8355](https://github.com/music-assistant/server/pull/8355))
+- Sync Hue lamps on Zigbee2MQTT without a Hue bridge (by @arno0392 in [#8555](https://github.com/music-assistant/server/pull/8555))
+- Add an API command that returns the DSP configs of all players (by @fmunkes in [#9202](https://github.com/music-assistant/server/pull/9202))
+- Reduce setup time for remote connections (by @MarvinSchenkel in [#9225](https://github.com/music-assistant/server/pull/9225))
+
+### 🐛 Bugfixes
+
+- Fix DSP Convolution filter level changing with the stream's sample rate (by @maximmaxim345 in [#8348](https://github.com/music-assistant/server/pull/8348))
+- Show SiriusXM live song titles when the song actually plays (by @MarvinSchenkel in [#9073](https://github.com/music-assistant/server/pull/9073))
+- Give each Pandora instance its own HTTP session (by @Rustam751 in [#9206](https://github.com/music-assistant/server/pull/9206))
+- Fix YouTube Music Fast stream profile not starting tracks (by @MarvinSchenkel in [#9208](https://github.com/music-assistant/server/pull/9208))
+- Show the newest Nugs.net shows first on an artist page (by @MarvinSchenkel in [#9209](https://github.com/music-assistant/server/pull/9209))
+- Keep a speaker group playing when the AirPlay speaker leading it fails (by @marcelveldt in [#9216](https://github.com/music-assistant/server/pull/9216))
+- Only follow stream URLs from radio playlists and keep URL inputs off local protocols (by @MarvinSchenkel in [#9218](https://github.com/music-assistant/server/pull/9218))
+- Play from another source when the Plex server is offline (by @marcelveldt in [#9219](https://github.com/music-assistant/server/pull/9219))
+- Open Home Assistant on a public URL for a sign-in from the External URL (by @Vivswan in [#9221](https://github.com/music-assistant/server/pull/9221))
+
+### 🎨 Frontend Changes
+
+- Add a loudness filter to the DSP settings (by @maximmaxim345 in [#3670](https://github.com/music-assistant/frontend/pull/3670))
+- Send DSP changes while a slider moves and show when they apply (by @maximmaxim345 in [#3669](https://github.com/music-assistant/frontend/pull/3669))
+- Remove the DSP input and output gain stages (by @maximmaxim345 in [#3668](https://github.com/music-assistant/frontend/pull/3668))
+- Skip a redundant account lookup at sign-in (by @MarvinSchenkel in [#3706](https://github.com/music-assistant/frontend/pull/3706))
+- Start remote connections while the web app loads (by @MarvinSchenkel in [#3704](https://github.com/music-assistant/frontend/pull/3704))
+- Show Discover rows without waiting for listening history (by @MarvinSchenkel in [#3705](https://github.com/music-assistant/frontend/pull/3705))
+- Switch to the speaker that got the queue when you take the leader out of a stopped group (by @marcelveldt in [#3696](https://github.com/music-assistant/frontend/pull/3696))
+- Open Music Assistant faster from Home Assistant (by @MarvinSchenkel in [#3703](https://github.com/music-assistant/frontend/pull/3703))
+- Show the player a live source belongs to in Browse (by @MarvinSchenkel in [#3700](https://github.com/music-assistant/frontend/pull/3700))
+- Fix squeezed DSP sliders on phones and in narrow windows (by @maximmaxim345 in [#3683](https://github.com/music-assistant/frontend/pull/3683))
+- Fix AI Radio "every N minutes" falling back to 60 after a save (by @MarvinSchenkel in [#3701](https://github.com/music-assistant/frontend/pull/3701))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>6 changes</summary>
+
+- Bump aioslimproto from 3.6.14 to 3.7.0 in the music-assistant-libs group across 1 directory (by @dependabot[bot] in [#9193](https://github.com/music-assistant/server/pull/9193))
+- Pace only the live sources that can run ahead of playback (by @marcelveldt in [#9217](https://github.com/music-assistant/server/pull/9217))
+- Update airplay-cli to v0.5.31 (by @musicassistant-bot[bot] in [#9223](https://github.com/music-assistant/server/pull/9223))
+- Fix flaky Soloist diagnostics test (by @MarvinSchenkel in [#9224](https://github.com/music-assistant/server/pull/9224))
+- Credit Lokalise in the README (by @MarvinSchenkel in [#9231](https://github.com/music-assistant/server/pull/9231))
+- Keep enum config defaults as enums in the streams settings (by @marcelveldt in [#9245](https://github.com/music-assistant/server/pull/9245))
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @Rustam751, @Vivswan, @arno0392, @fmunkes, @marcelveldt, @maximmaxim345
+
+
 # [2.12.0.dev2026122112] - 21.12.2026
 
 ## 📦 Nightly Release
@@ -78,42 +144,3 @@ _Changes since [2.12.0.dev2026122003](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @OzGav, @afeldman1, @dmoo500, @fmunkes, @marcelveldt, @mcaulifn, @robsonke
-
-
-# [2.12.0.dev2026122003] - 20.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.12.0.dev2026121903](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026121903)_
-
-### 🚀 Features and enhancements
-
-- BookOrbit: support optional API key authentication (by @justinwoodland in [#9082](https://github.com/music-assistant/server/pull/9082))
-- Show Speaker A/B and other receiver settings for MusicCast receivers (by @fmunkes in [#9166](https://github.com/music-assistant/server/pull/9166))
-- Show the audio input format and Surround AI of MusicCast receivers (by @fmunkes in [#9167](https://github.com/music-assistant/server/pull/9167))
-
-### 🐛 Bugfixes
-
-- Deezer: create playlists as private (by @jdaberkow in [#9168](https://github.com/music-assistant/server/pull/9168))
-- Fix some Sounds episode numbering bugs (by @kieranhogg in [#9171](https://github.com/music-assistant/server/pull/9171))
-- Play the playlists of a MusicMe library account (by @JulienDeveaux in [#9183](https://github.com/music-assistant/server/pull/9183))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>6 changes</summary>
-
-- Rebuild the base images every week when Python or Debian has updates (by @marcelveldt in [#8973](https://github.com/music-assistant/server/pull/8973))
-- Give every queue an id of its own (by @marcelveldt in [#9159](https://github.com/music-assistant/server/pull/9159))
-- Start a track added to a cleared queue from its beginning (by @marcelveldt in [#9173](https://github.com/music-assistant/server/pull/9173))
-- Music Quiz: restore the venue's own music on the venue's player (by @marcelveldt in [#9174](https://github.com/music-assistant/server/pull/9174))
-- Snapcast: play a queue with the settings of the speaker that plays it (by @marcelveldt in [#9175](https://github.com/music-assistant/server/pull/9175))
-- Play commands stay on the speaker they were sent to (by @marcelveldt in [#9176](https://github.com/music-assistant/server/pull/9176))
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@JulienDeveaux, @fmunkes, @jdaberkow, @justinwoodland, @kieranhogg, @marcelveldt
