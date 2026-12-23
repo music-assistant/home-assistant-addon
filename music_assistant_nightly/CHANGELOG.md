@@ -1,3 +1,80 @@
+# [2.12.0.dev2026122303] - 23.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.12.0.dev2026122203](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122203)_
+
+### ⚠ Breaking Changes
+
+- Alexa provider is deprecated. Switch to Alexa Devices from the Community Catalog (by @OzGav in [#9181](https://github.com/music-assistant/server/pull/9181))
+
+### 🚀 Features and enhancements
+
+- Avoid track fade-outs when sampling CLAP windows (by @chrisuthe in [#9120](https://github.com/music-assistant/server/pull/9120))
+- Spotify: Expose browse folders as Discover rows (by @ryanmac8 in [#9124](https://github.com/music-assistant/server/pull/9124))
+- Normalize CLAP input windows to −26 LUFS for consistent sonic similarity (by @chrisuthe in [#9142](https://github.com/music-assistant/server/pull/9142))
+- Keep the last three log files instead of one (by @PeterPablo in [#9163](https://github.com/music-assistant/server/pull/9163))
+- Keep the music playing without a gap when the leading speaker leaves a group (by @marcelveldt in [#9234](https://github.com/music-assistant/server/pull/9234))
+- Add an option to keep genres exactly as tagged (by @jozefKruszynski in [#9235](https://github.com/music-assistant/server/pull/9235))
+- Press play on a Sonos speaker to resume a stopped queue (by @marcelveldt in [#9237](https://github.com/music-assistant/server/pull/9237))
+- Improve strict matching (by @OzGav in [#9256](https://github.com/music-assistant/server/pull/9256))
+- Play a stereo Sendspin speaker in stereo when it is combined with a subwoofer (by @marcelveldt in [#9262](https://github.com/music-assistant/server/pull/9262))
+- Choose per player whether radio and live sources send track info too (by @marcelveldt in [#9271](https://github.com/music-assistant/server/pull/9271))
+- Keep one volume level for a whole album the first time you play it (by @marcelveldt in [#9280](https://github.com/music-assistant/server/pull/9280))
+
+### 🐛 Bugfixes
+
+- Update Yandex Station to v1.9.2 and bump ya-passport-auth to 2.3.0 for inline Yandex providers (by @trudenboy in [#9141](https://github.com/music-assistant/server/pull/9141))
+- Fix gaps between tracks on DLNA players (by @marcelveldt in [#9177](https://github.com/music-assistant/server/pull/9177))
+- Play a Home Assistant TTS message once instead of as a radio station (by @marcelveldt in [#9178](https://github.com/music-assistant/server/pull/9178))
+- Don't replay a radio stream that ended on Sonos speakers (by @marcelveldt in [#9179](https://github.com/music-assistant/server/pull/9179))
+- TeddyCloud: option to skip the check of the SSL certificate (by @meiser79 in [#9187](https://github.com/music-assistant/server/pull/9187))
+- Fix white noise on MPD players playing 24-bit uncompressed audio (by @MarvinSchenkel in [#9222](https://github.com/music-assistant/server/pull/9222))
+- Resume Spotify Connect after announcements (by @MarvinSchenkel in [#9232](https://github.com/music-assistant/server/pull/9232))
+
+### 🎨 Frontend Changes
+
+- Hide alias, merge and restore defaults while genres are kept exactly as tagged (by @jozefKruszynski in [#3708](https://github.com/music-assistant/frontend/pull/3708))
+- Add the album artists only filter to genre pages (by @OzGav in [#3724](https://github.com/music-assistant/frontend/pull/3724))
+- Keep the now playing artwork steady during AI Radio host breaks (by @OzGav in [#3727](https://github.com/music-assistant/frontend/pull/3727))
+- Add test ids to the move or join offer and the player bar's player button (by @marcelveldt in [#3740](https://github.com/music-assistant/frontend/pull/3740))
+- Replace provider settings warning and loading controls (by @dmoo500 in [#3698](https://github.com/music-assistant/frontend/pull/3698))
+- Ask in the pull request form for the issue or request a change is for (by @chrisuthe in [#3738](https://github.com/music-assistant/frontend/pull/3738))
+- Replace Vuetify components in genre management (by @dmoo500 in [#3699](https://github.com/music-assistant/frontend/pull/3699))
+- Show "Speaker" instead of "Center" when combining a speaker with a subwoofer (by @marcelveldt in [#3737](https://github.com/music-assistant/frontend/pull/3737))
+- Update Release Drafter to 8.0.0 (by @marcelveldt in [#3707](https://github.com/music-assistant/frontend/pull/3707))
+- Fit the settings of a multi-channel player to a stereo speaker with a subwoofer (by @marcelveldt in [#3734](https://github.com/music-assistant/frontend/pull/3734))
+- Follow Bot-MArley's repo to its new name (by @chrisuthe in [#3735](https://github.com/music-assistant/frontend/pull/3735))
+- Bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3729](https://github.com/music-assistant/frontend/pull/3729))
+- Bump actions/create-github-app-token from 3.4.0 to 3.5.0 (by @[dependabot[bot]](https://github.com/apps/dependabot) in [#3728](https://github.com/music-assistant/frontend/pull/3728))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>12 changes</summary>
+
+- Keep radio song info updating on an AirPlay group after its leading speaker leaves (by @marcelveldt in [#9227](https://github.com/music-assistant/server/pull/9227))
+- Keep a Snapcast group's stream for the speakers that stay when their leader leaves (by @marcelveldt in [#9228](https://github.com/music-assistant/server/pull/9228))
+- Show the right position at once when the leading speaker of a Sendspin group changes (by @marcelveldt in [#9229](https://github.com/music-assistant/server/pull/9229))
+- Restore CodSpeed benchmarks on GitHub runners (by @MarvinSchenkel in [#9233](https://github.com/music-assistant/server/pull/9233))
+- Bump actions/create-github-app-token from 3.4.0 to 3.5.0 (by @dependabot[bot] in [#9236](https://github.com/music-assistant/server/pull/9236))
+- Hand a group over in one place when its AirPlay leader loses its stream (by @marcelveldt in [#9243](https://github.com/music-assistant/server/pull/9243))
+- Pass enums as-is to config entries (by @marcelveldt in [#9246](https://github.com/music-assistant/server/pull/9246))
+- Point to the Apple Home speaker access setting when an AirPlay speaker refuses to connect (by @marcelveldt in [#9264](https://github.com/music-assistant/server/pull/9264))
+- Follow Bot-MArley's repo to its new name (by @chrisuthe in [#9269](https://github.com/music-assistant/server/pull/9269))
+- Ask in the pull request form for the issue or request a change is for (by @chrisuthe in [#9272](https://github.com/music-assistant/server/pull/9272))
+- Test the Sendspin leader hand-over with every kind of follower (by @marcelveldt in [#9274](https://github.com/music-assistant/server/pull/9274))
+- Update airplay-cli to v0.5.32 (by @musicassistant-bot[bot] in [#9282](https://github.com/music-assistant/server/pull/9282))
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@MarvinSchenkel, @OzGav, @PeterPablo, @chrisuthe, @dmoo500, @jozefKruszynski, @marcelveldt, @meiser79, @ryanmac8, @trudenboy
+
+
 # [2.12.0.dev2026122203] - 22.12.2026
 
 ## 📦 Nightly Release
@@ -102,45 +179,3 @@ _Changes since [2.12.0.dev2026122103](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @Rustam751, @maximmaxim345
-
-
-# [2.12.0.dev2026122103] - 21.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.12.0.dev2026122003](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122003)_
-
-### 🚀 Features and enhancements
-
-- Keep syncing Spotify playlists when the shared app is rate limited (by @OzGav in [#9182](https://github.com/music-assistant/server/pull/9182))
-- Keep a group together when its leader is unchecked in the member list (by @marcelveldt in [#9186](https://github.com/music-assistant/server/pull/9186))
-- Mark DRM protected SoundCloud tracks unavailable (by @robsonke in [#9192](https://github.com/music-assistant/server/pull/9192))
-
-### 🐛 Bugfixes
-
-- Fix the fanart.tv personal API key being ignored (by @OzGav in [#9184](https://github.com/music-assistant/server/pull/9184))
-- Offer the tuner as the input a MusicCast zone switches to (by @fmunkes in [#9189](https://github.com/music-assistant/server/pull/9189))
-- Free AmpliPi sources held by idle rooms when another room needs one (by @mcaulifn in [#9198](https://github.com/music-assistant/server/pull/9198))
-
-### 🎨 Frontend Changes
-
-- Properly categorize wma lossless codec and source quality priority (by @afeldman1 in [#3692](https://github.com/music-assistant/frontend/pull/3692))
-- Migrate Remote Access settings to shadcn-vue (by @dmoo500 in [#3690](https://github.com/music-assistant/frontend/pull/3690))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>4 changes</summary>
-
-- Moving music to another speaker moves the queue itself (by @marcelveldt in [#9180](https://github.com/music-assistant/server/pull/9180))
-- Selecting another speaker's queue as a source moves the music over (by @marcelveldt in [#9185](https://github.com/music-assistant/server/pull/9185))
-- Add tests for the MusicCast player provider (by @fmunkes in [#9190](https://github.com/music-assistant/server/pull/9190))
-- ⬆️ Update base image to 1.7.5 (by @musicassistant-bot[bot] in [#9200](https://github.com/music-assistant/server/pull/9200))
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@OzGav, @afeldman1, @dmoo500, @fmunkes, @marcelveldt, @mcaulifn, @robsonke
