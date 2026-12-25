@@ -1,3 +1,120 @@
+# [2.12.0.dev2026122503] - 25.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.12.0.dev2026122403](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122403) · [See all commits](https://github.com/music-assistant/server/compare/2.12.0.dev2026122403...2.12.0.dev2026122503)_
+
+### 🚀 New Providers
+
+- Add ListenBrainz as a provider for the top tracks of an artist (by @marcelveldt in [#9379](https://github.com/music-assistant/server/pull/9379))
+
+### 🚀 Features and enhancements
+
+- Play 5.1 and 7.1 audio on players that support it (by @howels in [#9300](https://github.com/music-assistant/server/pull/9300))
+- Add OpenSubsonic music folder scoping (by @jdou in [#9244](https://github.com/music-assistant/server/pull/9244))
+- Let Sonos music play on without a restart when the leading speaker leaves its group in the Sonos app (by @marcelveldt in [#9290](https://github.com/music-assistant/server/pull/9290))
+- Let Sonos music play on without a restart when the leading speaker is removed from its group (by @marcelveldt in [#9296](https://github.com/music-assistant/server/pull/9296))
+- Copy long playlists to Music Assistant without looking up every song (by @marcelveldt in [#9314](https://github.com/music-assistant/server/pull/9314))
+- Save a long queue as a playlist without looking up every song (by @marcelveldt in [#9324](https://github.com/music-assistant/server/pull/9324))
+- Choose how stereo music plays on a 5.1 or 7.1 player (by @marcelveldt in [#9325](https://github.com/music-assistant/server/pull/9325))
+- Correct the lip sync when you AirPlay a video to a player (by @marcelveldt in [#9326](https://github.com/music-assistant/server/pull/9326))
+- Let a dashboard on a Cast display try a direct connection to the server (by @marcelveldt in [#9331](https://github.com/music-assistant/server/pull/9331))
+- Let a menu action open the provider's own page (by @marcelveldt in [#9348](https://github.com/music-assistant/server/pull/9348))
+- Play 5.1 and 7.1 on Sendspin players (by @marcelveldt in [#9365](https://github.com/music-assistant/server/pull/9365))
+- Add MCP tools to list and remove playlist items (by @jlpouffier in [#9377](https://github.com/music-assistant/server/pull/9377))
+- Add bass management for 5.1 and 7.1 players (by @marcelveldt in [#9387](https://github.com/music-assistant/server/pull/9387))
+
+### 🐛 Bugfixes
+
+- Fix liked Spotify songs that could not be removed from the library (by @marcelveldt in [#9311](https://github.com/music-assistant/server/pull/9311))
+- Keep HEOS speakers playing over HEOS after a short connection loss (by @marcelveldt in [#9319](https://github.com/music-assistant/server/pull/9319))
+- Fix Plex songs not being matched with the same song from other sources (by @marcelveldt in [#9321](https://github.com/music-assistant/server/pull/9321))
+- Don't play the clean version of an explicit album from another service (by @marcelveldt in [#9330](https://github.com/music-assistant/server/pull/9330))
+- Repair explicit albums that play the clean version with Refresh item (by @marcelveldt in [#9335](https://github.com/music-assistant/server/pull/9335))
+- Fix audiobooks of several files keeping the length and chapters of one part (by @marcelveldt in [#9336](https://github.com/music-assistant/server/pull/9336))
+- Keep a device with AirPlay and its own Sendspin client as one player (by @marcelveldt in [#9340](https://github.com/music-assistant/server/pull/9340))
+- Fix playback stutter while Plex loads search results, albums and artists (by @marcelveldt in [#9342](https://github.com/music-assistant/server/pull/9342))
+- Fix Jellyfin songs not being matched with the same song from other sources (by @marcelveldt in [#9364](https://github.com/music-assistant/server/pull/9364))
+- Log a short warning when an artist's top tracks or albums can't be fetched (by @marcelveldt in [#9375](https://github.com/music-assistant/server/pull/9375))
+- Show an external source when another app plays to a Sonos speaker (by @jbergler in [#9385](https://github.com/music-assistant/server/pull/9385))
+
+### 🎨 Frontend Changes
+
+- Show provider pages inside the app (by @marcelveldt in [#3764](https://github.com/music-assistant/frontend/pull/3764))
+- Add DSP settings per speaker for 5.1 and 7.1 players (by @howels in [#3744](https://github.com/music-assistant/frontend/pull/3744))
+- Add the seasonal wrap dialog and banner (by @stvncode in [#3678](https://github.com/music-assistant/frontend/pull/3678))
+- Let a cast dashboard try a direct connection before Remote Access (by @marcelveldt in [#3752](https://github.com/music-assistant/frontend/pull/3752))
+- Tell when greyed-out songs are left out of a playlist (by @marcelveldt in [#3748](https://github.com/music-assistant/frontend/pull/3748))
+- Open the seasonal wrap by itself once per season (by @stvncode in [#3691](https://github.com/music-assistant/frontend/pull/3691))
+- Add the wrap-up slide with the season mix to the seasonal wrap (by @stvncode in [#3688](https://github.com/music-assistant/frontend/pull/3688))
+- Add the listening and taste slides to the seasonal wrap (by @stvncode in [#3687](https://github.com/music-assistant/frontend/pull/3687))
+- Add the top artists and top tracks slides to the seasonal wrap (by @stvncode in [#3680](https://github.com/music-assistant/frontend/pull/3680))
+- Open a provider's own page from its menu actions (by @marcelveldt in [#3762](https://github.com/music-assistant/frontend/pull/3762))
+- Let a provider page ask the user to pick music (by @marcelveldt in [#3767](https://github.com/music-assistant/frontend/pull/3767))
+- Fix Home Assistant sign-in inside a Webpage dashboard (by @1activegeek in [#3662](https://github.com/music-assistant/frontend/pull/3662))
+- Keep the progress bar on the party screen moving and make it lighter (by @marcelveldt in [#3765](https://github.com/music-assistant/frontend/pull/3765))
+- Say what the diagnostics report leaves out next to its download button (by @marcelveldt in [#3761](https://github.com/music-assistant/frontend/pull/3761))
+- Only move the now playing bars in the player list (by @marcelveldt in [#3758](https://github.com/music-assistant/frontend/pull/3758))
+- Open the app faster by sending its files compressed (by @marcelveldt in [#3760](https://github.com/music-assistant/frontend/pull/3760))
+- Start faster by loading only the language you use (by @marcelveldt in [#3757](https://github.com/music-assistant/frontend/pull/3757))
+- Load a much smaller background image on Discover (by @marcelveldt in [#3759](https://github.com/music-assistant/frontend/pull/3759))
+- Make the progress bar of the player lighter on older devices (by @marcelveldt in [#3756](https://github.com/music-assistant/frontend/pull/3756))
+- Use still icons for Autoplay, Crossfade, Shuffle and Lyrics in the player (by @marcelveldt in [#3751](https://github.com/music-assistant/frontend/pull/3751))
+- Show on the DSP page which filters are skipped on 5.1 and 7.1 (by @marcelveldt in [#3750](https://github.com/music-assistant/frontend/pull/3750))
+- Drop the library note from the listening time card on the Statistics page (by @marcelveldt in [#3749](https://github.com/music-assistant/frontend/pull/3749))
+- Let the web player announce itself as a Music Assistant player (by @marcelveldt in [#3747](https://github.com/music-assistant/frontend/pull/3747))
+- Offer the speaker distance filter on 5.1 and 7.1 players only (by @marcelveldt in [#3769](https://github.com/music-assistant/frontend/pull/3769))
+- Leave personal details out of the server log you download (by @marcelveldt in [#3768](https://github.com/music-assistant/frontend/pull/3768))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>34 changes</summary>
+
+- Sync the library of streaming services once a day instead of twice (by @marcelveldt in [#9346](https://github.com/music-assistant/server/pull/9346))
+- Recognize Music Assistant's own Sendspin players by a role they announce (by @marcelveldt in [#9313](https://github.com/music-assistant/server/pull/9313))
+- Play a song from another service when the first one that has it can't play it (by @marcelveldt in [#9317](https://github.com/music-assistant/server/pull/9317))
+- Reuse cached search results when a term is typed with other capitals or spaces (by @marcelveldt in [#9320](https://github.com/music-assistant/server/pull/9320))
+- Switch off a playing group leader without a five second wait (by @marcelveldt in [#9322](https://github.com/music-assistant/server/pull/9322))
+- Send fewer requests to ARD Audiothek for podcast episodes (by @marcelveldt in [#9327](https://github.com/music-assistant/server/pull/9327))
+- Create the notes of a big release in a minute instead of 18 (by @marcelveldt in [#9328](https://github.com/music-assistant/server/pull/9328))
+- Send fewer requests to Storytel (by @marcelveldt in [#9329](https://github.com/music-assistant/server/pull/9329))
+- Fix two playback tests that fail now and then (by @marcelveldt in [#9332](https://github.com/music-assistant/server/pull/9332))
+- Leave more personal details out of the diagnostics report (by @marcelveldt in [#9333](https://github.com/music-assistant/server/pull/9333))
+- Let any player that plays alone get 5.1 or 7.1, and add a demo player for it (by @marcelveldt in [#9334](https://github.com/music-assistant/server/pull/9334))
+- Let every music provider skip a library sync when nothing changed (by @marcelveldt in [#9343](https://github.com/music-assistant/server/pull/9343))
+- Open the app faster on a next visit by letting the browser keep its files (by @marcelveldt in [#9344](https://github.com/music-assistant/server/pull/9344))
+- Read only what is new from a Spotify library after a change (by @marcelveldt in [#9345](https://github.com/music-assistant/server/pull/9345))
+- Carry request bodies over Remote Access (by @marcelveldt in [#9347](https://github.com/music-assistant/server/pull/9347))
+- Don't keep restarting a Sonos speaker that can't reach Music Assistant (by @marcelveldt in [#9349](https://github.com/music-assistant/server/pull/9349))
+- Show the in-app page features in the demo plugin (by @marcelveldt in [#9352](https://github.com/music-assistant/server/pull/9352))
+- Skip the Qobuz library sync when the favourites did not change (by @marcelveldt in [#9353](https://github.com/music-assistant/server/pull/9353))
+- Skip the Tidal library sync when the collection did not change (by @marcelveldt in [#9354](https://github.com/music-assistant/server/pull/9354))
+- Skip the Spotify library sync when the library did not change (by @marcelveldt in [#9356](https://github.com/music-assistant/server/pull/9356))
+- Let a player protocol that pulls its audio choose the channel count (by @marcelveldt in [#9358](https://github.com/music-assistant/server/pull/9358))
+- Keep a Tidal track in the library after Tidal replaced its id (by @marcelveldt in [#9359](https://github.com/music-assistant/server/pull/9359))
+- Set DSP per speaker on 5.1 and 7.1 players (by @marcelveldt in [#9363](https://github.com/music-assistant/server/pull/9363))
+- Leave personal details out of the server log you download (by @marcelveldt in [#9368](https://github.com/music-assistant/server/pull/9368))
+- Play speaker distances on 5.1 and 7.1 players only (by @marcelveldt in [#9376](https://github.com/music-assistant/server/pull/9376))
+- Background lookups can no longer use up the proxy budget of user actions (by @marcelveldt in [#9381](https://github.com/music-assistant/server/pull/9381))
+- Let an empty group take a speaker that is playing its own input (by @marcelveldt in [#9382](https://github.com/music-assistant/server/pull/9382))
+- Play the surround channels of 5.1 music on the side speakers of a 7.1 player (by @marcelveldt in [#9383](https://github.com/music-assistant/server/pull/9383))
+- Prepare Sendspin sessions for speakers that share a 5.1 or 7.1 layout (by @marcelveldt in [#9384](https://github.com/music-assistant/server/pull/9384))
+- Update airplay-cli to v0.5.33 (by @musicassistant-bot[bot] in [#9386](https://github.com/music-assistant/server/pull/9386))
+- Skip an unchanged library sync again when the same item keeps failing (by @marcelveldt in [#9389](https://github.com/music-assistant/server/pull/9389))
+- Rename the Stereo sources setting to Stereo upmix (by @marcelveldt in [#9390](https://github.com/music-assistant/server/pull/9390))
+- Keep a new server's background lookups within its proxy budget (by @marcelveldt in [#9391](https://github.com/music-assistant/server/pull/9391))
+- YouTube Music: pace every request of a library sync (by @marcelveldt in [#9392](https://github.com/music-assistant/server/pull/9392))
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@1activegeek, @howels, @jbergler, @jdou, @jlpouffier, @marcelveldt, @stvncode
+
+
 # [2.12.0.dev2026122403] - 24.12.2026
 
 ## 📦 Nightly Release
@@ -218,69 +335,3 @@ _Changes since [2.12.0.dev2026122203](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @MarvinSchenkel, @OzGav, @PeterPablo, @chrisuthe, @dmoo500, @jozefKruszynski, @marcelveldt, @meiser79, @ryanmac8, @trudenboy
-
-
-# [2.12.0.dev2026122203] - 22.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.12.0.dev2026122112](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122112)_
-
-### 🚀 Features and enhancements
-
-- Turn the DSP input and output gains into Gain filters (by @maximmaxim345 in [#8349](https://github.com/music-assistant/server/pull/8349))
-- Add a Safety Limiter to every DSP config by default (by @maximmaxim345 in [#8350](https://github.com/music-assistant/server/pull/8350))
-- Restart playback once for DSP changes made during a restart (by @maximmaxim345 in [#8351](https://github.com/music-assistant/server/pull/8351))
-- Play DSP changes without restarting the stream (by @maximmaxim345 in [#8352](https://github.com/music-assistant/server/pull/8352))
-- Play DSP changes on Sendspin without restarting the group (by @maximmaxim345 in [#8353](https://github.com/music-assistant/server/pull/8353))
-- Tell clients when a DSP change is heard (by @maximmaxim345 in [#8354](https://github.com/music-assistant/server/pull/8354))
-- Add a DSP Loudness filter that follows the player's volume (by @maximmaxim345 in [#8355](https://github.com/music-assistant/server/pull/8355))
-- Sync Hue lamps on Zigbee2MQTT without a Hue bridge (by @arno0392 in [#8555](https://github.com/music-assistant/server/pull/8555))
-- Add an API command that returns the DSP configs of all players (by @fmunkes in [#9202](https://github.com/music-assistant/server/pull/9202))
-- Reduce setup time for remote connections (by @MarvinSchenkel in [#9225](https://github.com/music-assistant/server/pull/9225))
-
-### 🐛 Bugfixes
-
-- Fix DSP Convolution filter level changing with the stream's sample rate (by @maximmaxim345 in [#8348](https://github.com/music-assistant/server/pull/8348))
-- Show SiriusXM live song titles when the song actually plays (by @MarvinSchenkel in [#9073](https://github.com/music-assistant/server/pull/9073))
-- Give each Pandora instance its own HTTP session (by @Rustam751 in [#9206](https://github.com/music-assistant/server/pull/9206))
-- Fix YouTube Music Fast stream profile not starting tracks (by @MarvinSchenkel in [#9208](https://github.com/music-assistant/server/pull/9208))
-- Show the newest Nugs.net shows first on an artist page (by @MarvinSchenkel in [#9209](https://github.com/music-assistant/server/pull/9209))
-- Keep a speaker group playing when the AirPlay speaker leading it fails (by @marcelveldt in [#9216](https://github.com/music-assistant/server/pull/9216))
-- Only follow stream URLs from radio playlists and keep URL inputs off local protocols (by @MarvinSchenkel in [#9218](https://github.com/music-assistant/server/pull/9218))
-- Play from another source when the Plex server is offline (by @marcelveldt in [#9219](https://github.com/music-assistant/server/pull/9219))
-- Open Home Assistant on a public URL for a sign-in from the External URL (by @Vivswan in [#9221](https://github.com/music-assistant/server/pull/9221))
-
-### 🎨 Frontend Changes
-
-- Add a loudness filter to the DSP settings (by @maximmaxim345 in [#3670](https://github.com/music-assistant/frontend/pull/3670))
-- Send DSP changes while a slider moves and show when they apply (by @maximmaxim345 in [#3669](https://github.com/music-assistant/frontend/pull/3669))
-- Remove the DSP input and output gain stages (by @maximmaxim345 in [#3668](https://github.com/music-assistant/frontend/pull/3668))
-- Skip a redundant account lookup at sign-in (by @MarvinSchenkel in [#3706](https://github.com/music-assistant/frontend/pull/3706))
-- Start remote connections while the web app loads (by @MarvinSchenkel in [#3704](https://github.com/music-assistant/frontend/pull/3704))
-- Show Discover rows without waiting for listening history (by @MarvinSchenkel in [#3705](https://github.com/music-assistant/frontend/pull/3705))
-- Switch to the speaker that got the queue when you take the leader out of a stopped group (by @marcelveldt in [#3696](https://github.com/music-assistant/frontend/pull/3696))
-- Open Music Assistant faster from Home Assistant (by @MarvinSchenkel in [#3703](https://github.com/music-assistant/frontend/pull/3703))
-- Show the player a live source belongs to in Browse (by @MarvinSchenkel in [#3700](https://github.com/music-assistant/frontend/pull/3700))
-- Fix squeezed DSP sliders on phones and in narrow windows (by @maximmaxim345 in [#3683](https://github.com/music-assistant/frontend/pull/3683))
-- Fix AI Radio "every N minutes" falling back to 60 after a save (by @MarvinSchenkel in [#3701](https://github.com/music-assistant/frontend/pull/3701))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>6 changes</summary>
-
-- Bump aioslimproto from 3.6.14 to 3.7.0 in the music-assistant-libs group across 1 directory (by @dependabot[bot] in [#9193](https://github.com/music-assistant/server/pull/9193))
-- Pace only the live sources that can run ahead of playback (by @marcelveldt in [#9217](https://github.com/music-assistant/server/pull/9217))
-- Update airplay-cli to v0.5.31 (by @musicassistant-bot[bot] in [#9223](https://github.com/music-assistant/server/pull/9223))
-- Fix flaky Soloist diagnostics test (by @MarvinSchenkel in [#9224](https://github.com/music-assistant/server/pull/9224))
-- Credit Lokalise in the README (by @MarvinSchenkel in [#9231](https://github.com/music-assistant/server/pull/9231))
-- Keep enum config defaults as enums in the streams settings (by @marcelveldt in [#9245](https://github.com/music-assistant/server/pull/9245))
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@MarvinSchenkel, @Rustam751, @Vivswan, @arno0392, @fmunkes, @marcelveldt, @maximmaxim345
