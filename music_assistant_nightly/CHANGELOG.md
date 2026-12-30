@@ -1,3 +1,81 @@
+# [2.12.0.dev2026123003] - 30.12.2026
+
+## 📦 Nightly Release
+
+_Changes since [2.12.0.dev2026122903](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122903) · [See all commits](https://github.com/music-assistant/server/compare/2.12.0.dev2026122903...2.12.0.dev2026123003)_
+
+### 🚀 Features and enhancements
+
+- Sign in on a TV by approving it on another device (by @marcelveldt in [#9563](https://github.com/music-assistant/server/pull/9563))
+- Let the volume glide to a new level on Squeezelite players (by @marcelveldt in [#9547](https://github.com/music-assistant/server/pull/9547))
+- Let the volume glide to a new level on AirPlay players (by @marcelveldt in [#9552](https://github.com/music-assistant/server/pull/9552))
+- Deezer: get the ARL token without developer tools (by @marcohald in [#9521](https://github.com/music-assistant/server/pull/9521))
+- Add audio passthrough of local Dolby Atmos files to Sonos soundbars (by @marcelveldt in [#9545](https://github.com/music-assistant/server/pull/9545))
+- Play the surround version of a track on surround players (by @marcelveldt in [#9557](https://github.com/music-assistant/server/pull/9557))
+- Play the best copy of an album track when a source has more than one (by @marcelveldt in [#9558](https://github.com/music-assistant/server/pull/9558))
+
+### 🐛 Bugfixes
+
+- Ask Tidal for genres in the album and track library sync (by @jozefKruszynski in [#9530](https://github.com/music-assistant/server/pull/9530))
+- Keep Party requests in the right place on long queues (by @luismanuel001 in [#9566](https://github.com/music-assistant/server/pull/9566))
+- Fix devices being unavailable in the Spotify app after playing from Music Assistant (by @marcelveldt in [#9569](https://github.com/music-assistant/server/pull/9569))
+- Fix artists not being added to your Qobuz favorites (by @marcelveldt in [#9578](https://github.com/music-assistant/server/pull/9578))
+- Fix "&copy" showing instead of © in Qobuz reviews and biographies (by @marcelveldt in [#9579](https://github.com/music-assistant/server/pull/9579))
+- Fix stereo pairs and home theater sets missing from speaker sync (by @marcelveldt in [#9580](https://github.com/music-assistant/server/pull/9580))
+- Fix refreshing an item not picking up new data from TheAudioDB and Wikipedia (by @marcelveldt in [#9584](https://github.com/music-assistant/server/pull/9584))
+- Fix the Home Assistant profile picture not loading on the local network (by @marcelveldt in [#9586](https://github.com/music-assistant/server/pull/9586))
+
+### 🎨 Frontend Changes
+
+- Sign in a TV or another device from the web app (by @marcelveldt in [#3857](https://github.com/music-assistant/frontend/pull/3857))
+- Fix sticky listing headers on landscape phones and when dragging tracks up (by @pierosavi in [#3840](https://github.com/music-assistant/frontend/pull/3840))
+- Fix the blank screen on older Cast receivers (by @stvncode in [#3863](https://github.com/music-assistant/frontend/pull/3863))
+- Fix the back button disappearing after a small scroll on phones (by @marcelveldt in [#3859](https://github.com/music-assistant/frontend/pull/3859))
+- Don't focus the username field by itself on a touch screen (by @marcelveldt in [#3864](https://github.com/music-assistant/frontend/pull/3864))
+- Replace Vuetify scrolling in item listings (by @pierosavi in [#3867](https://github.com/music-assistant/frontend/pull/3867))
+- Clearer audio details for a stream that goes to the speaker untouched (by @marcelveldt in [#3872](https://github.com/music-assistant/frontend/pull/3872))
+- Open the fullscreen player without Vuetify (by @pierosavi in [#3871](https://github.com/music-assistant/frontend/pull/3871))
+- Refactor media thumbnails to use a shared image component (by @dmoo500 in [#3796](https://github.com/music-assistant/frontend/pull/3796))
+- Remove Vuetify from the title bar (by @OzGav in [#3791](https://github.com/music-assistant/frontend/pull/3791))
+- Replace remaining Vuetify in ListviewItem (by @dmoo500 in [#3832](https://github.com/music-assistant/frontend/pull/3832))
+- Build the title bar and text of the fullscreen player without Vuetify (by @stvncode in [#3870](https://github.com/music-assistant/frontend/pull/3870))
+- Show the cover of the fullscreen player without Vuetify (by @stvncode in [#3869](https://github.com/music-assistant/frontend/pull/3869))
+- Set the size of rounded corners without Vuetify (by @pierosavi in [#3865](https://github.com/music-assistant/frontend/pull/3865))
+- Ask for your passkey right away on the login page (by @marcelveldt in [#3862](https://github.com/music-assistant/frontend/pull/3862))
+- Build the page frame and the player bar without Vuetify (by @stvncode in [#3861](https://github.com/music-assistant/frontend/pull/3861))
+- Lay out the library cards without Vuetify (by @stvncode in [#3860](https://github.com/music-assistant/frontend/pull/3860))
+- Give lines and text our own default colour (by @stvncode in [#3851](https://github.com/music-assistant/frontend/pull/3851))
+- Remove leftover Vuetify code nothing uses (by @stvncode in [#3850](https://github.com/music-assistant/frontend/pull/3850))
+- Hide actions on a music source that belongs to another user (by @marcelveldt in [#3853](https://github.com/music-assistant/frontend/pull/3853))
+
+### 🧰 Maintenance and dependency bumps
+
+<details>
+<summary>13 changes</summary>
+
+- Only let the owner change the playlists and library of their music source (by @marcelveldt in [#9548](https://github.com/music-assistant/server/pull/9548))
+- Remember which speakers joined or left a Universal Group (by @marcelveldt in [#9550](https://github.com/music-assistant/server/pull/9550))
+- Fix a Yandex Music test that could hang and crossfade tests that time out on a busy runner (by @marcelveldt in [#9555](https://github.com/music-assistant/server/pull/9555))
+- Stop smart shuffle from playing the same song in every new mix (by @marcelveldt in [#9556](https://github.com/music-assistant/server/pull/9556))
+- Clearer help text for the output channel mode of a player (by @marcelveldt in [#9565](https://github.com/music-assistant/server/pull/9565))
+- Play announcements in full on a slower speaker in a Universal Group (by @marcelveldt in [#9570](https://github.com/music-assistant/server/pull/9570))
+- Let a provider stream the audio overlay of a queue live (by @marcelveldt in [#9571](https://github.com/music-assistant/server/pull/9571))
+- Share the Soloist setup steps between Spotify and Spotify Connect (by @marcelveldt in [#9572](https://github.com/music-assistant/server/pull/9572))
+- Identify Music Assistant to Spotify when using Soloist (by @marcelveldt in [#9574](https://github.com/music-assistant/server/pull/9574))
+- Remove two unused Last.fm texts (by @marcelveldt in [#9581](https://github.com/music-assistant/server/pull/9581))
+- Keep the cache inside the data folder the server is started with (by @marcelveldt in [#9583](https://github.com/music-assistant/server/pull/9583))
+- Resume the right song when a speaker group switches to Sendspin (by @marcelveldt in [#9588](https://github.com/music-assistant/server/pull/9588))
+- Let the sign-in page hand a client a one-time code instead of a token (by @marcelveldt in [#9590](https://github.com/music-assistant/server/pull/9590))
+
+</details>
+
+## :bow: Thanks to our contributors
+
+Special thanks to the following contributors who helped with this release:
+
+@OzGav, @dmoo500, @jozefKruszynski, @luismanuel001, @marcelveldt, @marcohald, @pierosavi, @stvncode
+
+
 # [2.12.0.dev2026122903] - 29.12.2026
 
 ## 📦 Nightly Release
@@ -379,88 +457,3 @@ _Changes since [2.12.0.dev2026122703](https://github.com/music-assistant/server/
 Special thanks to the following contributors who helped with this release:
 
 @1activegeek, @MarvinSchenkel, @OzGav, @afeldman1, @chriguschneider, @chrisuthe, @dmoo500, @howels, @joepadmiraal, @jozefKruszynski, @jrhubott, @luismanuel001, @marcelveldt, @maximmaxim345, @pierosavi, @ryanmac8, @stvncode, @velisiska
-
-
-# [2.12.0.dev2026122703] - 27.12.2026
-
-## 📦 Nightly Release
-
-_Changes since [2.12.0.dev2026122603](https://github.com/music-assistant/server/releases/tag/2.12.0.dev2026122603) · [See all commits](https://github.com/music-assistant/server/compare/2.12.0.dev2026122603...2.12.0.dev2026122703)_
-
-### 🚀 Features and enhancements
-
-- Import star ratings from local files, with optional likes and dislikes (by @kiwipaulrob in [#6805](https://github.com/music-assistant/server/pull/6805))
-- Play the next track right away when you press Next (by @marcelveldt in [#9431](https://github.com/music-assistant/server/pull/9431))
-- Remove songs from a playlist one after another without waiting (by @marcelveldt in [#9454](https://github.com/music-assistant/server/pull/9454))
-- Add more variety to an Endless Mix from a track with few similar tracks (by @marcelveldt in [#9460](https://github.com/music-assistant/server/pull/9460))
-- Import star ratings from Plex and OpenSubsonic (by @marcelveldt in [#9463](https://github.com/music-assistant/server/pull/9463))
-- Play music under the questions of a Trivia game (by @marcelveldt in [#9469](https://github.com/music-assistant/server/pull/9469))
-
-### 🐛 Bugfixes
-
-- Give a retagged file its own track when its recording id changed (by @pcc0x in [#8991](https://github.com/music-assistant/server/pull/8991))
-- Fix QQ Music recommendation rows failing once they are cached (by @Rustam751 in [#9404](https://github.com/music-assistant/server/pull/9404))
-- Stop WLED Audio Sync repeating the last frame when frames stop coming (by @Rustam751 in [#9405](https://github.com/music-assistant/server/pull/9405))
-- Show accented and non-Latin characters correctly on UPnP/DLNA players (by @marcelveldt in [#9427](https://github.com/music-assistant/server/pull/9427))
-- Continue music after an announcement to a group that isn't playing (by @marcelveldt in [#9429](https://github.com/music-assistant/server/pull/9429))
-- Keep the queue on the playing track when Home Assistant restarts (by @marcelveldt in [#9430](https://github.com/music-assistant/server/pull/9430))
-- Fix Plexamp draining the phone battery while it controls a Plex Connect player (by @marcelveldt in [#9432](https://github.com/music-assistant/server/pull/9432))
-- Keep the Spotify app's volume in step when you change one speaker of a group (by @marcelveldt in [#9433](https://github.com/music-assistant/server/pull/9433))
-- Bring a Sonos Port back into its AirPlay group after a network outage (by @marcelveldt in [#9438](https://github.com/music-assistant/server/pull/9438))
-- Avoid unnecessary lookups after a restart or when a music service was down (by @OzGav in [#9442](https://github.com/music-assistant/server/pull/9442))
-- Let a track play to its end when Home Assistant restarts (by @marcelveldt in [#9445](https://github.com/music-assistant/server/pull/9445))
-- Bring WiiM speakers back as their own players after the main speaker of their set is removed (by @marcelveldt in [#9452](https://github.com/music-assistant/server/pull/9452))
-- Send 24-bit audio to a player that only accepts 24-bit (by @marcelveldt in [#9453](https://github.com/music-assistant/server/pull/9453))
-- Keep an Endless Mix from one track going when its similar tracks were played recently (by @marcelveldt in [#9456](https://github.com/music-assistant/server/pull/9456))
-- Show embedded covers from a WebDAV share when Verify SSL is off (by @marcelveldt in [#9471](https://github.com/music-assistant/server/pull/9471))
-
-### 🎨 Frontend Changes
-
-- Keep listing controls visible while scrolling (by @pierosavi in [#3702](https://github.com/music-assistant/frontend/pull/3702))
-- Search with AI in the search window (by @marcelveldt in [#3786](https://github.com/music-assistant/frontend/pull/3786))
-- Name the music setting of a Trivia game after what it does (by @marcelveldt in [#3808](https://github.com/music-assistant/frontend/pull/3808))
-- Don't offer an admin players outside their player filter in the group controls (by @chriguschneider in [#3799](https://github.com/music-assistant/frontend/pull/3799))
-- Make the title on detail pages selectable again (by @marcelveldt in [#3807](https://github.com/music-assistant/frontend/pull/3807))
-- Show dialogs at their right size in Safari and the macOS app (by @marcelveldt in [#3798](https://github.com/music-assistant/frontend/pull/3798))
-- Sign in and link with an identity provider on a plain http address (by @marcelveldt in [#3795](https://github.com/music-assistant/frontend/pull/3795))
-- Sign in with an identity provider in the remote app (by @marcelveldt in [#3794](https://github.com/music-assistant/frontend/pull/3794))
-- Ask for your current password when you change it on your profile (by @marcelveldt in [#3792](https://github.com/music-assistant/frontend/pull/3792))
-- Show why a sign-in with an identity provider failed, next to its button (by @marcelveldt in [#3788](https://github.com/music-assistant/frontend/pull/3788))
-- Remove Vuetify from thumbnail cards (by @dmoo500 in [#3742](https://github.com/music-assistant/frontend/pull/3742))
-- Replace the player settings loading overlay (by @dmoo500 in [#3695](https://github.com/music-assistant/frontend/pull/3695))
-- Remove Vuetify from the menu icons and detail page colours (by @OzGav in [#3790](https://github.com/music-assistant/frontend/pull/3790))
-- Migrate MediaItemImages away from Vuetify (by @dmoo500 in [#3743](https://github.com/music-assistant/frontend/pull/3743))
-- Allow copying the version number and server details on the About page (by @marcelveldt in [#3809](https://github.com/music-assistant/frontend/pull/3809))
-- Return to the page you were on after signing in with Home Assistant (by @marcelveldt in [#3781](https://github.com/music-assistant/frontend/pull/3781))
-- Rebuild the login page with shadcn-vue components (by @marcelveldt in [#3801](https://github.com/music-assistant/frontend/pull/3801))
-- Create users who sign in without a password and manage their linked sign-ins (by @marcelveldt in [#3793](https://github.com/music-assistant/frontend/pull/3793))
-- Move the connection logic of the login page into composables (by @marcelveldt in [#3797](https://github.com/music-assistant/frontend/pull/3797))
-
-### 🧰 Maintenance and dependency bumps
-
-<details>
-<summary>15 changes</summary>
-
-- Ask before a sign-in returns to another address on the local network (by @marcelveldt in [#9425](https://github.com/music-assistant/server/pull/9425))
-- Tidy up the pages and texts of signing in with an identity provider (by @marcelveldt in [#9428](https://github.com/music-assistant/server/pull/9428))
-- Fix the speaker playing on when you quickly pause a new song in the Spotify app (by @marcelveldt in [#9435](https://github.com/music-assistant/server/pull/9435))
-- Bump aioslimproto to 3.7.2 (by @marcelveldt in [#9439](https://github.com/music-assistant/server/pull/9439))
-- Keep a DLNA speaker shown as playing when you start another track (by @marcelveldt in [#9440](https://github.com/music-assistant/server/pull/9440))
-- Say why the Tidal provider asks for stereo (by @marcelveldt in [#9443](https://github.com/music-assistant/server/pull/9443))
-- Allow accounts without a password and ask for the current password on a change (by @marcelveldt in [#9447](https://github.com/music-assistant/server/pull/9447))
-- Call the AI engine in one shared way from every AI feature (by @marcelveldt in [#9449](https://github.com/music-assistant/server/pull/9449))
-- Describe signing in from the remote app for every sign-in method (by @marcelveldt in [#9450](https://github.com/music-assistant/server/pull/9450))
-- Fix silence after a long pause when receiving AirPlay 2 (by @marcelveldt in [#9451](https://github.com/music-assistant/server/pull/9451))
-- Explain how the AirPlay Receiver works in a README (by @marcelveldt in [#9457](https://github.com/music-assistant/server/pull/9457))
-- Hide the song to guess in the Music Quiz on speaker displays (by @marcelveldt in [#9462](https://github.com/music-assistant/server/pull/9462))
-- Open the web app when the server's sign-in page is opened without a return address (by @marcelveldt in [#9470](https://github.com/music-assistant/server/pull/9470))
-- Run MCP calls as the Home Assistant user who asked, also outside the add-on (by @marcelveldt in [#9473](https://github.com/music-assistant/server/pull/9473))
-- Stop logging an error when an MCP client drops its connection (by @marcelveldt in [#9474](https://github.com/music-assistant/server/pull/9474))
-
-</details>
-
-## :bow: Thanks to our contributors
-
-Special thanks to the following contributors who helped with this release:
-
-@OzGav, @Rustam751, @chriguschneider, @dmoo500, @kiwipaulrob, @marcelveldt, @pcc0x, @pierosavi
